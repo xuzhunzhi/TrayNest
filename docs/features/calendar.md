@@ -36,7 +36,7 @@
 
 ### Local
 
-- `local.dat`（`WKCAL`）保存本地 store；默认日历 `default`（WinKlok (default)）受保护。
+- `local.dat`（`WKCAL`）保存本地 store；默认日历 `default`（TrayNest (default)）受保护。
 - 支持新建/重命名/删除/清空日历、颜色、可见性、默认年重复；导入 `.zip`（Google Takeout）/`.ics`/https iCalendar 链接（一次性下载 + 手动 Refresh），导出 `.ics`。
 - 重复事件完整支持：RRULE、按次例外 `ex`、被修改的 occurrence 作为 override `rid`，以及 “This event / All events” 编辑语义。
 - 备份/恢复本地日历；不包含云数据。

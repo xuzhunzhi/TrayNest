@@ -329,7 +329,7 @@ namespace cal
         const HttpResp r = Http(L"POST", L"https://oauth2.googleapis.com/token", body, L"Content-Type: application/x-www-form-urlencoded\r\n", 1 << 20);
         if (r.status == 0)
         {
-            err = i18n::Tr(L"Offline: could not reach Google. WinKlok will retry.");
+            err = i18n::Tr(L"Offline: could not reach Google. TrayNest will retry.");
             return false;
         }
         Json j;
@@ -762,7 +762,7 @@ namespace cal
         GoogleWake();
     }
 
-    // ---- edits made in WinKlok while Google mode is active -----------------------------------------------------------------------
+    // ---- edits made in TrayNest while Google mode is active -----------------------------------------------------------------------
     std::wstring GoogleSaveEvent(Event &ev, bool isNew)
     {
         std::lock_guard<std::recursive_mutex> l(g_mu);
@@ -1003,8 +1003,8 @@ namespace cal
                     break;
                 req.append(buf, (size_t)n);
             }
-            const std::string html = "<html><body style=\"font-family:Segoe UI,sans-serif;text-align:center;margin-top:15vh\"><h2>WinKlok</h2><p>" +
-                                     ToUtf8(i18n::Tr(L"You can close this tab and return to WinKlok.")) + "</p></body></html>";
+            const std::string html = "<html><body style=\"font-family:Segoe UI,sans-serif;text-align:center;margin-top:15vh\"><h2>TrayNest</h2><p>" +
+                                     ToUtf8(i18n::Tr(L"You can close this tab and return to TrayNest.")) + "</p></body></html>";
             const size_t sp1 = req.find(' '), sp2 = req.find(' ', sp1 + 1);
             if (req.compare(0, 4, "GET ") == 0 && sp2 != std::string::npos)
             {

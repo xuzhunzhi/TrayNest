@@ -181,12 +181,12 @@ static const WkLangEntry kLangZhCN[] = {
     {L"Enable the Google Calendar API", L"启用 Google Calendar API"},
     {L"Open the OAuth consent screen", L"打开 OAuth 同意屏幕"},
     {L"Open Credentials", L"打开凭据"},
-    {L"WinKlok contains no credentials of its own. Yours are stored encrypted for your Windows account and are only sent to Google.", L"WinKlok 本身不包含任何凭据。你的凭据会为你的 Windows 账户加密存储，并且只会发送给 Google。"},
+    {L"TrayNest contains no credentials of its own. Yours are stored encrypted for your Windows account and are only sent to Google.", L"TrayNest 本身不包含任何凭据。你的凭据会为你的 Windows 账户加密存储，并且只会发送给 Google。"},
 
     // Calendar help (long paragraphs)
     {L"All calendars at once: open Google Takeout, press \u201CDeselect all\u201D, tick Calendar, then Create export. Download the ZIP and choose it under Import file. Every calendar inside is added separately.", L"一次导入所有日历：打开 Google Takeout，点击“取消全选”，勾选“日历”，然后创建导出。下载 ZIP 并在“导入文件”下选择它。其中的每个日历都会单独添加。"},
     {L"One calendar as a link: in Google Calendar open Settings, choose the calendar, then Integrate calendar. Copy the \u201CPublic address in iCal format\u201D or the \u201CSecret address in iCal format\u201D and paste it next to Import link. The link is downloaded once; press Refresh on the calendar to update it. Keep secret addresses private.", L"以链接导入单个日历：在 Google 日历中打开“设置”，选择该日历，然后选择“整合日历”。复制“iCal 格式的公开地址”或“iCal 格式的私密地址”，并粘贴到“导入链接”旁。链接只会下载一次；在该日历上按“刷新”即可更新。请妥善保管私密地址。"},
-    {L"Re-importing the same file or link never creates duplicates, and events you edited here are kept. To get a file out of WinKlok, open a calendar and press Export .ics.", L"重新导入同一文件或链接不会产生重复项，你在此编辑过的事件会被保留。要将文件从 WinKlok 导出，请打开一个日历并按“导出 .ics”。"},
+    {L"Re-importing the same file or link never creates duplicates, and events you edited here are kept. To get a file out of TrayNest, open a calendar and press Export .ics.", L"重新导入同一文件或链接不会产生重复项，你在此编辑过的事件会被保留。要将文件从 TrayNest 导出，请打开一个日历并按“导出 .ics”。"},
     {L"Configure the OAuth consent screen: choose External, enter an app name and your e-mail, and add your own Google account under Test users. While the app stays in Testing, Google asks you to sign in again every 7 days.", L"配置 OAuth 同意屏幕：选择“外部”，输入应用名称和你的电子邮件，并在“测试用户”下添加你自己的 Google 账户。当应用处于“测试”状态时，Google 会每 7 天要求你重新登录。"},
     {L"On the consent screen open Data access, choose Add or remove scopes and tick: .../auth/calendar (See, edit, share and permanently delete all calendars). This one scope covers events, the calendar list and deleting calendars.", L"在同意屏幕上打开“数据访问”，选择“添加或移除范围”，然后勾选：.../auth/calendar（查看、编辑、共享和永久删除所有日历）。这一个范围涵盖事件、日历列表和删除日历。"},
     {L"Open Credentials, choose Create credentials > OAuth client ID, set the application type to Desktop app and create it. Copy the Client ID and the Client secret.", L"打开“凭据”，选择“创建凭据”>“OAuth 客户端 ID”，将应用类型设为“桌面应用”并创建。复制客户端 ID 和客户端密钥。"},
@@ -242,7 +242,7 @@ static const WkLangEntry kLangZhCN[] = {
     {L"Last synced at %s.", L"上次同步：%s。"},
     {L"No account connected.", L"未连接账户。"},
     {L"Waiting for you to approve access in your browser\u2026", L"正在等待你在浏览器中批准访问\u2026"},
-    {L"You can close this tab and return to WinKlok.", L"你可以关闭此标签页并返回 WinKlok。"},
+    {L"You can close this tab and return to TrayNest.", L"你可以关闭此标签页并返回 TrayNest。"},
     {L"Access was not granted.", L"未授予访问权限。"},
     {L"Google returned an error: ", L"Google 返回错误："},
     {L"\nWarning: the changes could not be saved to disk.", L"\n警告：更改无法保存到磁盘。"},
@@ -256,7 +256,7 @@ static const WkLangEntry kLangZhCN[] = {
     {L"Exported %d event.", L"已导出 %d 个事件。"},
     {L"Exported %d events.", L"已导出 %d 个事件。"},
     {L"Enter your Client ID and Client Secret, then connect again.", L"请输入客户端 ID 和密钥，然后重新连接。"},
-    {L"Offline: could not reach Google. WinKlok will retry.", L"离线：无法连接 Google。WinKlok 将重试。"},
+    {L"Offline: could not reach Google. TrayNest will retry.", L"离线：无法连接 Google。TrayNest 将重试。"},
     {L"Offline: could not reach Google.", L"离线：无法连接 Google。"},
     {L"Offline: changes are saved here and will sync when Google is reachable.", L"离线：更改已保存在此处，待 Google 可连接时会同步。"},
     {L"Google is busy (HTTP %d). Will retry.", L"Google 繁忙 (HTTP %d)。将重试。"},
@@ -331,7 +331,7 @@ static const WkLangEntry kLangZhCN[] = {
     {L"Calendar files (*.zip;*.ics)", L"日历文件 (*.zip;*.ics)"},
     {L"iCalendar (*.ics)", L"iCalendar (*.ics)"},
     {L"Markdown (*.md)", L"Markdown (*.md)"},
-    {L"WinKlok backup (*.wkbak)", L"WinKlok 备份 (*.wkbak)"},
+    {L"TrayNest backup (*.wkbak)", L"TrayNest 备份 (*.wkbak)"},
 
     // Tasks
     {L"The task list is full", L"任务列表已满"},
@@ -349,7 +349,7 @@ static const WkLangEntry kLangZhCN[] = {
     {L"Events, calendars, import and Google sync", L"事件、日历、导入和 Google 同步"},
     {L"Sync time now", L"立即同步时间"},
     {L"Syncing time\u2026", L"正在同步时间\u2026"},
-    {L"About WinKlok", L"关于 WinKlok"},
+    {L"About TrayNest", L"关于 TrayNest"},
     {L"Version", L"版本"},
     {L"Developer", L"开发者"},
     {L"License", L"许可证"},
@@ -367,7 +367,7 @@ static const WkLangEntry kLangZhCN[] = {
     {L"Left of the clock", L"时钟左侧"},
     {L"Right of the clock", L"时钟右侧"},
     {L"Separate panel", L"独立面板"},
-    {L"Above WinKlok", L"显示在 WinKlok 上方"},
+    {L"Above TrayNest", L"显示在 TrayNest 上方"},
 
     // General settings
     {L"Taskbar previews", L"任务栏预览"},
@@ -402,13 +402,13 @@ static const WkLangEntry kLangZhCN[] = {
     // Backup and restore
     {L"Backup saved", L"备份已保存"},
     {L"Could not write the file", L"无法写入文件"},
-    {L"Export WinKlok data", L"导出 WinKlok 数据"},
-    {L"Restore WinKlok data", L"恢复 WinKlok 数据"},
-    {L"This is not a WinKlok backup", L"这不是 WinKlok 备份"},
+    {L"Export TrayNest data", L"导出 TrayNest 数据"},
+    {L"Restore TrayNest data", L"恢复 TrayNest 数据"},
+    {L"This is not a TrayNest backup", L"这不是 TrayNest 备份"},
     {L"Replace your notes, tasks, alarms, timer presets and local calendars with this backup?", L"要用此备份替换你的笔记、任务、闹钟、计时器预设和本地日历吗？"},
     {L"The calendars in this backup could not be read", L"无法读取此备份中的日历"},
     {L"Backup restored", L"备份已恢复"},
-    {L"WinKlok backup", L"WinKlok 备份"},
+    {L"TrayNest backup", L"TrayNest 备份"},
     {L"All files", L"所有文件"},
 
     // Time sync
@@ -420,7 +420,7 @@ static const WkLangEntry kLangZhCN[] = {
     {L"Notifications", L"通知"},
     {L"Clear all", L"全部清除"},
     {L"Can\u2019t read Windows notifications", L"无法读取 Windows 通知"},
-    {L"WinKlok couldn\u2019t open the notification list on this PC.", L"WinKlok 无法在此电脑上打开通知列表。"},
+    {L"TrayNest couldn\u2019t open the notification list on this PC.", L"TrayNest 无法在此电脑上打开通知列表。"},
     {L"Open Windows notifications", L"打开 Windows 通知"},
     {L"No new notifications", L"没有新通知"},
     {L"Do not disturb is on", L"勿扰模式已开启"},
@@ -469,7 +469,7 @@ static const WkLangEntry kLangZhCN[] = {
     {L"+%d more", L"+%d 项"},
     {L"+ %d more", L"+ %d 项"},
     {L" %d more", L" 另外 %d 项"},
-    // ---- WinKlok additions: multi-source calendars, notes vault ----
+    // ---- TrayNest additions: multi-source calendars, notes vault ----
     {L"A link is downloaded once. Use Refresh on that calendar to fetch it again. Export is on each local calendar.", L"链接只会下载一次。使用该日历上的“刷新”可再次获取。每个本地日历都有导出。"},
     {L"Application (client) ID", L"应用程序（客户端）ID"},
     {L"Backup restored, but notes could not be written", L"备份已恢复，但笔记无法写入"},
@@ -552,10 +552,10 @@ static const WkLangEntry kLangZhCN[] = {
     {L"The Outlook sign-in expired. Connect the account again.", L"Outlook 登录已过期。请重新连接账号。"},
     {L"Username / Apple ID", L"用户名 / Apple ID"},
     {L"Username saved. Type to replace", L"用户名已保存，输入以替换"},
-    {L"WinKlok contains no credentials of its own. Yours are stored encrypted for your Windows account and are only sent to the service you connect.", L"WinKlok 本身不包含任何凭据。你的凭据会为你的 Windows 账户加密存储，并且只会发送给你所连接的服务。"},
+    {L"TrayNest contains no credentials of its own. Yours are stored encrypted for your Windows account and are only sent to the service you connect.", L"TrayNest 本身不包含任何凭据。你的凭据会为你的 Windows 账户加密存储，并且只会发送给你所连接的服务。"},
     {L"iCalendar (*.ics)\\0*.ics\\0", L"iCalendar (*.ics)"},
-    {L"iCloud: open your Apple Account, sign in, and under Sign-In and Security choose App-Specific Passwords. Generate one for WinKlok. Use https://caldav.icloud.com/ as the server URL.", L"iCloud：打开 Apple 账户并登录，在“登录与安全”中选择“App 专用密码”，为 WinKlok 生成一个。服务器 URL 使用 https://caldav.icloud.com/。"},
-    // ---- WinKlok additions (continued) ----
+    {L"iCloud: open your Apple Account, sign in, and under Sign-In and Security choose App-Specific Passwords. Generate one for TrayNest. Use https://caldav.icloud.com/ as the server URL.", L"iCloud：打开 Apple 账户并登录，在“登录与安全”中选择“App 专用密码”，为 TrayNest 生成一个。服务器 URL 使用 https://caldav.icloud.com/。"},
+    // ---- TrayNest additions (continued) ----
     {L"Choose the notes folder", L"选择笔记文件夹"},
     {L"Read-only calendar. Colour changes are stored locally.", L"只读日历。颜色更改仅保存在本地。"},
     {L"Colour changes are stored locally.", L"颜色更改仅保存在本地。"},
@@ -708,12 +708,12 @@ static const WkLangEntry kLangZhTW[] = {
     {L"Enable the Google Calendar API", L"啟用 Google Calendar API"},
     {L"Open the OAuth consent screen", L"開啟 OAuth 同意畫面"},
     {L"Open Credentials", L"開啟憑證"},
-    {L"WinKlok contains no credentials of its own. Yours are stored encrypted for your Windows account and are only sent to Google.", L"WinKlok 本身不包含任何認證。你的認證會為你的 Windows 帳戶加密儲存，且只會傳送給 Google。"},
+    {L"TrayNest contains no credentials of its own. Yours are stored encrypted for your Windows account and are only sent to Google.", L"TrayNest 本身不包含任何認證。你的認證會為你的 Windows 帳戶加密儲存，且只會傳送給 Google。"},
 
     // Calendar help (long paragraphs)
     {L"All calendars at once: open Google Takeout, press \u201CDeselect all\u201D, tick Calendar, then Create export. Download the ZIP and choose it under Import file. Every calendar inside is added separately.", L"一次匯入所有日曆：開啟 Google Takeout，點選「取消全選」，勾選「日曆」，然後建立匯出。下載 ZIP 並在「匯入檔案」下選擇它。其中的每個日曆都會分別新增。"},
     {L"One calendar as a link: in Google Calendar open Settings, choose the calendar, then Integrate calendar. Copy the \u201CPublic address in iCal format\u201D or the \u201CSecret address in iCal format\u201D and paste it next to Import link. The link is downloaded once; press Refresh on the calendar to update it. Keep secret addresses private.", L"以連結匯入單一日曆：在 Google 日曆中開啟「設定」，選擇該日曆，然後選擇「整合日曆」。複製「iCal 格式的公開網址」或「iCal 格式的私密網址」，並貼到「匯入連結」旁。連結只會下載一次；在該日曆上按「重新整理」即可更新。請妥善保管私密網址。"},
-    {L"Re-importing the same file or link never creates duplicates, and events you edited here are kept. To get a file out of WinKlok, open a calendar and press Export .ics.", L"重新匯入同一檔案或連結不會產生重複項目，你在此編輯過的活動會被保留。若要從 WinKlok 匯出檔案，請開啟一個日曆並按「匯出 .ics」。"},
+    {L"Re-importing the same file or link never creates duplicates, and events you edited here are kept. To get a file out of TrayNest, open a calendar and press Export .ics.", L"重新匯入同一檔案或連結不會產生重複項目，你在此編輯過的活動會被保留。若要從 TrayNest 匯出檔案，請開啟一個日曆並按「匯出 .ics」。"},
     {L"Configure the OAuth consent screen: choose External, enter an app name and your e-mail, and add your own Google account under Test users. While the app stays in Testing, Google asks you to sign in again every 7 days.", L"設定 OAuth 同意畫面：選擇「外部」，輸入應用程式名稱與你的電子郵件，並在「測試使用者」下新增你自己的 Google 帳戶。當應用程式處於「測試」狀態時，Google 會每 7 天要求你重新登入。"},
     {L"On the consent screen open Data access, choose Add or remove scopes and tick: .../auth/calendar (See, edit, share and permanently delete all calendars). This one scope covers events, the calendar list and deleting calendars.", L"在同意畫面上開啟「資料存取」，選擇「新增或移除範圍」，然後勾選：.../auth/calendar（查看、編輯、共用和永久刪除所有日曆）。這一個範圍涵蓋活動、日曆清單和刪除日曆。"},
     {L"Open Credentials, choose Create credentials > OAuth client ID, set the application type to Desktop app and create it. Copy the Client ID and the Client secret.", L"開啟「憑證」，選擇「建立憑證」>「OAuth 用戶端 ID」，將應用程式類型設為「桌面應用程式」並建立。複製用戶端 ID 與用戶端密鑰。"},
@@ -769,7 +769,7 @@ static const WkLangEntry kLangZhTW[] = {
     {L"Last synced at %s.", L"上次同步：%s。"},
     {L"No account connected.", L"未連結帳戶。"},
     {L"Waiting for you to approve access in your browser\u2026", L"正在等待你在瀏覽器中核准存取\u2026"},
-    {L"You can close this tab and return to WinKlok.", L"你可以關閉此分頁並返回 WinKlok。"},
+    {L"You can close this tab and return to TrayNest.", L"你可以關閉此分頁並返回 TrayNest。"},
     {L"Access was not granted.", L"未授予存取權限。"},
     {L"Google returned an error: ", L"Google 傳回錯誤："},
     {L"\nWarning: the changes could not be saved to disk.", L"\n警告：變更無法儲存到磁碟。"},
@@ -783,7 +783,7 @@ static const WkLangEntry kLangZhTW[] = {
     {L"Exported %d event.", L"已匯出 %d 個活動。"},
     {L"Exported %d events.", L"已匯出 %d 個活動。"},
     {L"Enter your Client ID and Client Secret, then connect again.", L"請輸入用戶端 ID 與密鑰，然後重新連結。"},
-    {L"Offline: could not reach Google. WinKlok will retry.", L"離線：無法連線至 Google。WinKlok 將重試。"},
+    {L"Offline: could not reach Google. TrayNest will retry.", L"離線：無法連線至 Google。TrayNest 將重試。"},
     {L"Offline: could not reach Google.", L"離線：無法連線至 Google。"},
     {L"Offline: changes are saved here and will sync when Google is reachable.", L"離線：變更已儲存在此處，待 Google 可連線時會同步。"},
     {L"Google is busy (HTTP %d). Will retry.", L"Google 忙碌 (HTTP %d)。將重試。"},
@@ -858,7 +858,7 @@ static const WkLangEntry kLangZhTW[] = {
     {L"Calendar files (*.zip;*.ics)", L"日曆檔案 (*.zip;*.ics)"},
     {L"iCalendar (*.ics)", L"iCalendar (*.ics)"},
     {L"Markdown (*.md)", L"Markdown (*.md)"},
-    {L"WinKlok backup (*.wkbak)", L"WinKlok 備份 (*.wkbak)"},
+    {L"TrayNest backup (*.wkbak)", L"TrayNest 備份 (*.wkbak)"},
 
     // Tasks
     {L"The task list is full", L"待辦事項清單已滿"},
@@ -876,7 +876,7 @@ static const WkLangEntry kLangZhTW[] = {
     {L"Events, calendars, import and Google sync", L"活動、日曆、匯入與 Google 同步"},
     {L"Sync time now", L"立即同步時間"},
     {L"Syncing time\u2026", L"正在同步時間\u2026"},
-    {L"About WinKlok", L"關於 WinKlok"},
+    {L"About TrayNest", L"關於 TrayNest"},
     {L"Version", L"版本"},
     {L"Developer", L"開發者"},
     {L"License", L"授權條款"},
@@ -894,7 +894,7 @@ static const WkLangEntry kLangZhTW[] = {
     {L"Left of the clock", L"時鐘左側"},
     {L"Right of the clock", L"時鐘右側"},
     {L"Separate panel", L"獨立面板"},
-    {L"Above WinKlok", L"顯示在 WinKlok 上方"},
+    {L"Above TrayNest", L"顯示在 TrayNest 上方"},
 
     // General settings
     {L"Taskbar previews", L"工作列預覽"},
@@ -929,13 +929,13 @@ static const WkLangEntry kLangZhTW[] = {
     // Backup and restore
     {L"Backup saved", L"備份已儲存"},
     {L"Could not write the file", L"無法寫入檔案"},
-    {L"Export WinKlok data", L"匯出 WinKlok 資料"},
-    {L"Restore WinKlok data", L"還原 WinKlok 資料"},
-    {L"This is not a WinKlok backup", L"這不是 WinKlok 備份"},
+    {L"Export TrayNest data", L"匯出 TrayNest 資料"},
+    {L"Restore TrayNest data", L"還原 TrayNest 資料"},
+    {L"This is not a TrayNest backup", L"這不是 TrayNest 備份"},
     {L"Replace your notes, tasks, alarms, timer presets and local calendars with this backup?", L"要用此備份取代你的備忘錄、待辦事項、鬧鐘、計時器預設與本機日曆嗎？"},
     {L"The calendars in this backup could not be read", L"無法讀取此備份中的日曆"},
     {L"Backup restored", L"備份已還原"},
-    {L"WinKlok backup", L"WinKlok 備份"},
+    {L"TrayNest backup", L"TrayNest 備份"},
     {L"All files", L"所有檔案"},
 
     // Time sync
@@ -947,7 +947,7 @@ static const WkLangEntry kLangZhTW[] = {
     {L"Notifications", L"通知"},
     {L"Clear all", L"全部清除"},
     {L"Can\u2019t read Windows notifications", L"無法讀取 Windows 通知"},
-    {L"WinKlok couldn\u2019t open the notification list on this PC.", L"WinKlok 無法在此電腦上開啟通知清單。"},
+    {L"TrayNest couldn\u2019t open the notification list on this PC.", L"TrayNest 無法在此電腦上開啟通知清單。"},
     {L"Open Windows notifications", L"開啟 Windows 通知"},
     {L"No new notifications", L"沒有新通知"},
     {L"Do not disturb is on", L"勿擾模式已開啟"},
@@ -996,7 +996,7 @@ static const WkLangEntry kLangZhTW[] = {
     {L"+%d more", L"+%d 項"},
     {L"+ %d more", L"+ %d 項"},
     {L" %d more", L" 另外 %d 項"},
-    // ---- WinKlok additions: multi-source calendars, notes vault ----
+    // ---- TrayNest additions: multi-source calendars, notes vault ----
     {L"A link is downloaded once. Use Refresh on that calendar to fetch it again. Export is on each local calendar.", L"連結只會下載一次。使用該行事曆上的「重新整理」可再次取得。每個本機行事曆都有匯出。"},
     {L"Application (client) ID", L"應用程式（用戶端）ID"},
     {L"Backup restored, but notes could not be written", L"備份已還原，但筆記無法寫入"},
@@ -1079,10 +1079,10 @@ static const WkLangEntry kLangZhTW[] = {
     {L"The Outlook sign-in expired. Connect the account again.", L"Outlook 登入已過期。請重新連線帳號。"},
     {L"Username / Apple ID", L"使用者名稱 / Apple ID"},
     {L"Username saved. Type to replace", L"使用者名稱已儲存，輸入以取代"},
-    {L"WinKlok contains no credentials of its own. Yours are stored encrypted for your Windows account and are only sent to the service you connect.", L"WinKlok 本身不包含任何憑證。你的憑證會為你的 Windows 帳戶加密儲存，並且只會傳送給你所連線的服務。"},
+    {L"TrayNest contains no credentials of its own. Yours are stored encrypted for your Windows account and are only sent to the service you connect.", L"TrayNest 本身不包含任何憑證。你的憑證會為你的 Windows 帳戶加密儲存，並且只會傳送給你所連線的服務。"},
     {L"iCalendar (*.ics)\\0*.ics\\0", L"iCalendar (*.ics)"},
-    {L"iCloud: open your Apple Account, sign in, and under Sign-In and Security choose App-Specific Passwords. Generate one for WinKlok. Use https://caldav.icloud.com/ as the server URL.", L"iCloud：開啟 Apple 帳號並登入，在「登入與安全性」中選擇「App 專用密碼」，為 WinKlok 產生一組。伺服器 URL 使用 https://caldav.icloud.com/。"},
-    // ---- WinKlok additions (continued) ----
+    {L"iCloud: open your Apple Account, sign in, and under Sign-In and Security choose App-Specific Passwords. Generate one for TrayNest. Use https://caldav.icloud.com/ as the server URL.", L"iCloud：開啟 Apple 帳號並登入，在「登入與安全性」中選擇「App 專用密碼」，為 TrayNest 產生一組。伺服器 URL 使用 https://caldav.icloud.com/。"},
+    // ---- TrayNest additions (continued) ----
     {L"Choose the notes folder", L"選擇筆記資料夾"},
     {L"Read-only calendar. Colour changes are stored locally.", L"唯讀行事曆。顏色變更僅儲存在本機。"},
     {L"Colour changes are stored locally.", L"顏色變更僅儲存在本機。"},

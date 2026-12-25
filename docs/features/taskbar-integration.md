@@ -29,7 +29,7 @@ Windows 11 新任务栏中，时钟是 XAML 类型 `SystemTray.DateTimeIconConte
    - 为该任务栏 UI 线程创建 `WinklokTaskbarMsgWnd` 消息窗口和定时器；
    - 记录 `en->tid`，此后所有 XAML 操作都在该时钟所属任务栏线程上执行。
 2. `Inject(Entry&)`：
-   - 在时钟元素树中插入 XAML 片段 `kHostXaml` / `kOverlayXaml`（秒表/计时器预览、WinKlok 自己的通知铃铛按钮 `kBellRXaml`）；
+   - 在时钟元素树中插入 XAML 片段 `kHostXaml` / `kOverlayXaml`（秒表/计时器预览、TrayNest 自己的通知铃铛按钮 `kBellRXaml`）；
    - 通过 `HookButton` / `HookRegion` 挂指针事件；点击预览按钮直接调用 `td::g_eng.TimerToggle` / `TimerCancel` 等；
    - 点击时钟区域：`ui::NotifyTaskbarClockPress()` + `ui::RequestTogglePanel(noActivate)`（具体判定左键、松开时机等见 `IsLeft`）；
    - 点击铃铛：`ui::RequestToggleNotifications()`；
@@ -39,8 +39,8 @@ Windows 11 新任务栏中，时钟是 XAML 类型 `SystemTray.DateTimeIconConte
    - 读取 `td::g_eng.Preview()` 更新秒表/计时器文本、按钮显隐；
    - 清理时钟原生 tooltip；
    - 根据状态调整 tick：无 entry 1s；预览运行中秒表 100ms、计时器 250ms；注入/隐藏铃铛重试 100/250ms；否则 1s。
-4. `Restore(Entry&)`：移除 WinKlok 注入子元素、恢复原生铃铛/布局/事件；`WM_TD_CLEANUP` 在卸载时对每个任务栏线程执行 Restore 和 DropEntries。
-5. 自动隐藏任务栏的焦点问题：点击 WinKlok 任务栏控件会让任务栏成为前台窗口而不自动隐藏；`ReleaseTaskbarFocus()` 在指针离开任务栏后把前台交还给之前的窗口。
+4. `Restore(Entry&)`：移除 TrayNest 注入子元素、恢复原生铃铛/布局/事件；`WM_TD_CLEANUP` 在卸载时对每个任务栏线程执行 Restore 和 DropEntries。
+5. 自动隐藏任务栏的焦点问题：点击 TrayNest 任务栏控件会让任务栏成为前台窗口而不自动隐藏；`ReleaseTaskbarFocus()` 在指针离开任务栏后把前台交还给之前的窗口。
 
 ## 数据来源
 

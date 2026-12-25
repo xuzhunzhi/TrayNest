@@ -1,6 +1,6 @@
-# WinKlok 文档索引
+# TrayNest 文档索引
 
-本目录记录 WinKlok 当前实现状态，按主题分类。源码以 `src/` 为准，根目录 `WinKlok.wh.cpp` 是 `tools/amalgamate.py` 生成的 Windhawk 单文件发布物。
+本目录记录 TrayNest 当前实现状态，按主题分类。源码以 `src/` 为准，根目录 `WinKlok.wh.cpp` 是 `tools/amalgamate.py` 生成的 Windhawk 单文件发布物。
 
 ## 1. 架构
 

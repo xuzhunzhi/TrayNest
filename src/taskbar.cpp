@@ -24,10 +24,10 @@ namespace tb
     static const wchar_t kMsgClass[] = L"WinklokTaskbarMsgWnd";
 
     // With an auto-hidden taskbar, the bar stays on screen for as long as it is the foreground window. A click on one of
-    // WinKlok's taskbar controls (the preview buttons, the bell, the clock) activates the taskbar like any click on it,
+    // TrayNest's taskbar controls (the preview buttons, the bell, the clock) activates the taskbar like any click on it,
     // and nothing gives the foreground back, so the bar would never slide away again. After such a click, once the pointer
     // has left the bar, the foreground is handed to the window that was in front before (OnTick -> ReleaseTaskbarFocus).
-    static std::atomic<ULONGLONG> g_tbInteractAt{0}; // GetTickCount64() of the last click on a WinKlok taskbar control
+    static std::atomic<ULONGLONG> g_tbInteractAt{0}; // GetTickCount64() of the last click on a TrayNest taskbar control
 
     struct Entry
     {
@@ -1005,7 +1005,7 @@ namespace tb
         }
         return nullptr;
     }
-    static bool IsWinKlokWindow(HWND w)
+    static bool IsTrayNestWindow(HWND w)
     {
         wchar_t cls[64] = {};
         return w && GetClassNameW(w, cls, ARRAYSIZE(cls)) > 0 && wcscmp(cls, L"WinklokUiWindow") == 0;
@@ -1022,8 +1022,8 @@ namespace tb
         }
         HWND fg = GetForegroundWindow();
         HWND root = fg ? GetAncestor(fg, GA_ROOT) : nullptr;
-        if (root && IsWinKlokWindow(root))
-        { // keep the click marker while WinKlok owns focus; it is needed when the panel closes
+        if (root && IsTrayNestWindow(root))
+        { // keep the click marker while TrayNest owns focus; it is needed when the panel closes
             outsideSince = 0;
             return;
         }
@@ -1120,7 +1120,7 @@ namespace tb
                     continue;
                 }
                 // Hide the Windows notification control independently of whether the
-                // WinKlok clock/preview overlay has finished injecting successfully.
+                // TrayNest clock/preview overlay has finished injecting successfully.
                 ApplyBell(*en);
                 if (!en->injected)
                 {
@@ -1443,7 +1443,7 @@ namespace tb
                 OAT_Hook,
             },
             {
-                // Optional: lets WinKlok adopt a clock that already exists when the mod is enabled.
+                // Optional: lets TrayNest adopt a clock that already exists when the mod is enabled.
                 // If this build has no such symbol, existing clocks are picked up after an Explorer restart.
                 {LR"(public: virtual int __cdecl winrt::impl::produce<struct winrt::SystemTray::implementation::BadgeIconContent,struct winrt::SystemTray::IBadgeIconContent>::get_ViewModel(void * *))"},
                 &g_origGVM,

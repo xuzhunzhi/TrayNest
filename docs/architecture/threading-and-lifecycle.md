@@ -7,7 +7,7 @@
 | Init 线程 | `entry.cpp` `Wh_ModInit` → `InitThreadProc` | 等待桌面 shell 窗口；加载引擎/日历；启动 UI 线程 | `Wh_ModUninit` 置 `g_initStop` 并 join |
 | UI 线程 | `ui_thread.cpp` `ui::Start()` → `UiThreadProc` | 创建 `PanelWindow`/`NotifWindow`，消息循环、`TIMER_TICK`、弹窗与通知调度 | `PostMessage(WM_UI_QUIT)` / `PostThreadMessage(WM_QUIT)` 后 join |
 | 帧时钟线程 | `ui_core.cpp` `fclk` 命名空间 `ThreadProc` | 等待合成器节拍，向面板投递 `WM_UI_FRAME` 驱动动画；无动画时休眠 | `fclk::Shutdown()` join，由 UI 线程析构清理 |
-| 任务栏 UI 线程（Explorer 原有线程） | 系统创建；WinKlok 在各线程上通过 `OAT_Hook` / `GVM_Hook` 介入 | 该线程的时钟 XAML 树注入、预览更新、点击回调；每个线程一个 `WinklokTaskbarMsgWnd` 消息窗口和自适应 `WM_TIMER` | `Wh_ModBeforeUninit` → `tb::CleanupAll()` 向每个消息窗口 `SendMessage(WM_TD_CLEANUP)`，释放该线程的 XAML 引用 |
+| 任务栏 UI 线程（Explorer 原有线程） | 系统创建；TrayNest 在各线程上通过 `OAT_Hook` / `GVM_Hook` 介入 | 该线程的时钟 XAML 树注入、预览更新、点击回调；每个线程一个 `WinklokTaskbarMsgWnd` 消息窗口和自适应 `WM_TIMER` | `Wh_ModBeforeUninit` → `tb::CleanupAll()` 向每个消息窗口 `SendMessage(WM_TD_CLEANUP)`，释放该线程的 XAML 引用 |
 | 日历同步线程 | `calendar_core.cpp` `cal::Init()` → `SyncThread` | 轮询所有已启用且有账号的日历服务商；每服务商内部循环账号执行 push/pull；统一 `g_syncing` 指示 | `cal::Shutdown()` 置 `g_stop`、唤醒事件后 join |
 | 日历 job 线程 | `calendar_core.cpp` `StartJob()` → `JobThunk` | 单任务线程：连接账号（Google/Outlook OAuth 回环、CalDAV 发现）、断开后的 token revoke、导入/导出/刷新 URL 等 | `cal::Shutdown()` 中 `JoinJob()` |
 | 通知读取线程 | `notifications_db.cpp` `wpn::StartRead()` → `ReadThreadProc` | 复制并只读查询通知数据库，结果经 `WM_NOTIF_READ` 回 UI 线程 | `wpn::Shutdown()` 取消并 join（无超时） |

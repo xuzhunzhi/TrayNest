@@ -17,7 +17,7 @@ namespace ui
     public:
         static constexpr float kHeaderH = 56.f, kMaxH = 560.f, kMinH = 220.f;
         float panelH = 520.f;
-        bool stacked = false; // opened together with the WinKlok panel, above it
+        bool stacked = false; // opened together with the TrayNest panel, above it
 
         std::vector<wpn::Item> items;
         bool loaded = false, available = false; // loaded: a first read has finished (the panel stays blank until then)
@@ -121,7 +121,7 @@ namespace ui
 
         bool Create()
         {
-            CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_LAYERED, kUiClass, L"WinKlok notifications", WS_POPUP, 0, 0, 100, 100,
+            CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_LAYERED, kUiClass, L"TrayNest notifications", WS_POPUP, 0, 0, 100, 100,
                             nullptr, nullptr, ModInst(), this);
             if (!hwnd)
                 return false;
@@ -412,7 +412,7 @@ namespace ui
                 return;
             stacked = false;
             syncFollower = false;
-            slideHorizontal = false; // on its own it rises from the taskbar like the WinKlok panel
+            slideHorizontal = false; // on its own it rises from the taskbar like the TrayNest panel
             slideUseClip = true;
             Prepare(mi);
             int topLine = 0;
@@ -429,7 +429,7 @@ namespace ui
             BeginOpenAnimation(x, y, w, h, false);
             RouteTouchpadTo(hwnd);
         }
-        // Above the WinKlok panel (same left edge and width), with the usual gap between two cards.
+        // Above the TrayNest panel (same left edge and width), with the usual gap between two cards.
         void ShowAbove(HMONITOR mon, const MONITORINFO &mi, int panelX, int panelY, int panelW, int bandTop, bool noAct, bool together = false)
         {
             stacked = true;
@@ -472,7 +472,7 @@ namespace ui
                 Hide();
         }
 
-        // Taller when the WinKlok panel below is folded into its strip: the card extends into the freed room.
+        // Taller when the TrayNest panel below is folded into its strip: the card extends into the freed room.
         float StackMaxH() const { return g_panel && g_panel->collapsed ? kMaxH : 460.f; }
         // The panel below changed height (collapse / extend): keep the card sitting above it, resizing to fit.
         void FollowStack(int panelX, int panelY, int panelW)
@@ -650,7 +650,7 @@ namespace ui
                 if (!available)
                 {
                     Text(L"Can\u2019t read Windows notifications", RF(16, cy + 10, kPanelW - 32, 24), 14.f, 600, pal.text, 1, 1);
-                    Text(L"WinKlok couldn\u2019t open the notification list on this PC.", RF(24, cy + 34, kPanelW - 48, 36), 12.f, 400, pal.sub, 1, 0, false, true);
+                    Text(L"TrayNest couldn\u2019t open the notification list on this PC.", RF(24, cy + 34, kPanelW - 48, 36), 12.f, 400, pal.sub, 1, 0, false, true);
                     Btn(RF(kPanelW / 2 - 100, cy + 80, 200, 34), ID_NF_OPENWIN, 0, L"Open Windows notifications", 0, 12.5f);
                 }
                 else

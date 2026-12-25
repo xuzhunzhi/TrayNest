@@ -510,7 +510,7 @@ namespace ui
             g_busy.store(false);
         }
 
-        // ---- notifications dismissed in WinKlok ("id@seconds" keys) ----------------------------------------------------
+        // ---- notifications dismissed in TrayNest ("id@seconds" keys) ----------------------------------------------------
         static std::vector<std::wstring> g_hidden;
         static std::wstring KeyOf(const Item &it) { return std::to_wstring(it.id) + L"@" + std::to_wstring(it.arrival / 1000); }
         bool IsHidden(const Item &it) { return std::find(g_hidden.begin(), g_hidden.end(), KeyOf(it)) != g_hidden.end(); }

@@ -144,7 +144,7 @@ namespace ui
         bool Create()
         {
             HINSTANCE inst = ModInst();
-            CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_LAYERED, kUiClass, L"WinKlok", WS_POPUP | WS_CLIPCHILDREN,
+            CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_LAYERED, kUiClass, L"TrayNest", WS_POPUP | WS_CLIPCHILDREN,
                             0, 0, 100, 100, nullptr, nullptr, inst, this);
             if (!hwnd)
                 return false;
@@ -2083,7 +2083,7 @@ namespace ui
             else
             {
                 NotifCloseStandalone();
-                ShowPanel(noAct, td::g_set.notifMode.load() == 1); // "Above WinKlok": the clock opens the whole stack
+                ShowPanel(noAct, td::g_set.notifMode.load() == 1); // "Above TrayNest": the clock opens the whole stack
             }
         }
 
@@ -3793,7 +3793,7 @@ namespace ui
             link(L"Open Google Takeout", L"https://takeout.google.com/");
             step(L"One calendar as a link: in Google Calendar open Settings, choose the calendar, then Integrate calendar. Copy the \u201CPublic address in iCal format\u201D or the \u201CSecret address in iCal format\u201D and paste it next to Import link. The link is downloaded once; press Refresh on the calendar to update it. Keep secret addresses private.", true);
             link(L"Open Google Calendar settings", L"https://calendar.google.com/calendar/r/settings");
-            step(L"Re-importing the same file or link never creates duplicates, and events you edited here are kept. To get a file out of WinKlok, open a calendar and press Export .ics.", true);
+            step(L"Re-importing the same file or link never creates duplicates, and events you edited here are kept. To get a file out of TrayNest, open a calendar and press Export .ics.", true);
             link(L"Google Calendar Help Center", L"https://support.google.com/calendar");
             section(L"Set up Google Calendar Sync", false);
             step(L"Create a project in the Google Cloud Console (any name).", true);
@@ -3810,7 +3810,7 @@ namespace ui
                 Fill(RF(x0, yy + 2.f, w0, 1.f), pal.border);
             yy += 12.f;
             section(L"Set up CalDAV (iCloud, Nextcloud, Fastmail, Posteo, Yandex, Zoho, \u2026)", false);
-            step(L"iCloud: open your Apple Account, sign in, and under Sign-In and Security choose App-Specific Passwords. Generate one for WinKlok. Use https://caldav.icloud.com/ as the server URL.", true);
+            step(L"iCloud: open your Apple Account, sign in, and under Sign-In and Security choose App-Specific Passwords. Generate one for TrayNest. Use https://caldav.icloud.com/ as the server URL.", true);
             link(L"Open Apple Account", L"https://appleid.apple.com/account/manage");
             step(L"Other servers: Nextcloud https://your-host/remote.php/dav/ , Fastmail https://caldav.fastmail.com/ , Yandex https://caldav.yandex.ru/ , Zoho from Settings > Synchronize > CalDAV, or the CalDAV URL from your provider. Use an app password where the provider requires one.", false);
             step(L"Enter the server URL, your username / Apple ID and password, press Save credentials, then Connect account.", false);
@@ -3825,7 +3825,7 @@ namespace ui
             if (draw)
                 Fill(RF(x0, yy + 2.f, w0, 1.f), pal.border);
             yy += 12.f;
-            const wchar_t *note = L"WinKlok contains no credentials of its own. Yours are stored encrypted for your Windows account and are only sent to the service you connect.";
+            const wchar_t *note = L"TrayNest contains no credentials of its own. Yours are stored encrypted for your Windows account and are only sent to the service you connect.";
             const float nh = WrapH(note, 11.f, w0);
             if (draw)
                 Text(note, RF(x0, yy, w0, nh), 11.f, 400, pal.sub, 0, 0, false, true);
@@ -4800,7 +4800,7 @@ namespace ui
         }
 
         // ---------------------------------------------------------------- stacked mode: collapse / extend
-        // With the notification panel above, the WinKlok panel can fold into a slim strip (date + chevron) and the
+        // With the notification panel above, the TrayNest panel can fold into a slim strip (date + chevron) and the
         // notification panel grows into the room it frees, like the native flyout. The choice is remembered.
         bool stackMode = false, collapsed = false;
         float stackK = 0.f; // 0 = full panel, 1 = strip
@@ -5285,7 +5285,7 @@ namespace ui
             float y = 92.f;
             SettingRow(y, 70, L"Notification panel", L"");
             Chip(RF(30, y + 36, 150, 26), ID_ST_NOTIFMODE, 0, L"Separate panel", S.notifMode.load() == 0);
-            Chip(RF(192, y + 36, 150, 26), ID_ST_NOTIFMODE, 1, L"Above WinKlok", S.notifMode.load() == 1);
+            Chip(RF(192, y + 36, 150, 26), ID_ST_NOTIFMODE, 1, L"Above TrayNest", S.notifMode.load() == 1);
             y += 78;
             SettingRow(y, 88, L"Notification icon", L"Off, always shown, or only with notifications");
             Chip(RF(30, y + 52, 98, 26), ID_ST_BELL, 0, L"Off", S.showBell.load() == 0);
@@ -5354,7 +5354,7 @@ namespace ui
         void BackupExport()
         {
             std::wstring path;
-            if (!cal::PickSaveFile(hwnd, L"WinKlok backup.wkbak", path, L"WinKlok backup (*.wkbak)\0*.wkbak\0", L"wkbak", L"Export WinKlok data"))
+            if (!cal::PickSaveFile(hwnd, L"TrayNest backup.wkbak", path, L"TrayNest backup (*.wkbak)\0*.wkbak\0", L"wkbak", L"Export TrayNest data"))
                 return;
             FlushNote();
             std::wstring o = L"WKBACKUP1\n";
@@ -5371,18 +5371,18 @@ namespace ui
         void BackupRestore()
         {
             std::wstring path;
-            if (!cal::PickOpenFile(hwnd, path, L"WinKlok backup (*.wkbak)\0*.wkbak\0All files\0*.*\0", L"Restore WinKlok data"))
+            if (!cal::PickOpenFile(hwnd, path, L"TrayNest backup (*.wkbak)\0*.wkbak\0All files\0*.*\0", L"Restore TrayNest data"))
                 return;
             std::string raw;
             const size_t cut = cal::ReadFileAll(path, raw, 64u << 20) ? raw.find("\nCAL\n") : std::string::npos;
             if (cut == std::string::npos || raw.compare(0, 10, "WKBACKUP1\n") != 0)
             {
-                SetStatus(L"This is not a WinKlok backup");
+                SetStatus(L"This is not a TrayNest backup");
                 return;
             }
             {
                 cal::ModalGuard mg;
-                if (MessageBoxW(hwnd, i18n::Tr(L"Replace your notes, tasks, alarms, timer presets and local calendars with this backup?"), L"WinKlok",
+                if (MessageBoxW(hwnd, i18n::Tr(L"Replace your notes, tasks, alarms, timer presets and local calendars with this backup?"), L"TrayNest",
                                 MB_YESNO | MB_ICONQUESTION) != IDYES)
                     return;
             }

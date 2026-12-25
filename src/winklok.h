@@ -55,7 +55,7 @@
 #include <winrt/Windows.UI.Xaml.Media.h>
 
 // ============================================================================
-//  WinKlok  -  Copyright (C) 2026 Shifting Whistler
+//  TrayNest  -  Copyright (C) 2026 Shifting Whistler
 //  Released under the GNU General Public License v3.0 or later (GPL-3.0-or-later).
 //  This program is distributed in the hope that it will be useful, but WITHOUT ANY
 //  WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
@@ -97,15 +97,15 @@
 // ============================================================================
 
 // ---- product information ---------------------------------------------------
-#define WK_NAME L"WinKlok"
+#define WK_NAME L"TrayNest"
 #define WK_VERSION L"1.4.0"
 #define WK_DEVELOPER L"Shifting Whistler"
 #define WK_COPYRIGHT L"\u00A9 2026 Shifting Whistler"
 #define WK_LICENSE L"GPL-3.0-or-later"
-#define WK_TAGLINE L"A calmer, smarter clock mod for Windows 11 taskbar."
+#define WK_TAGLINE L"A calmer, smarter taskbar hub for Windows 11."
 #define WK_WINDHAWK_URL L"https://windhawk.net/mods/winklok-multilingual"
-#define WK_GITHUB_URL L"https://github.com/xuzhunzhi/WinKlok"
-#define WK_ISSUES_URL L"https://github.com/xuzhunzhi/WinKlok/issues/new/choose" // bug reports and feature suggestions
+#define WK_GITHUB_URL L"https://github.com/xuzhunzhi/TrayNest"
+#define WK_ISSUES_URL L"https://github.com/xuzhunzhi/TrayNest/issues/new/choose" // bug reports and feature suggestions
 
 inline std::atomic<bool> g_shuttingDown{false}; // mod is being unloaded (shared by every translation unit)
 

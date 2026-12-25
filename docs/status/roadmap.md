@@ -1,6 +1,6 @@
 # 下一步与路线图
 
-> 说明：本文件是日历多来源/多账号拆分完成后的 v1 路线图。WinKlok 已确定转向 v2 目标（标准协议同步内核 + 笔记/任务同步 + Windows 通知中心 Toast 桥），其总纲与里程碑见 [../design/architecture-v2.md](../design/architecture-v2.md) 和 [../design/milestones.md](../design/milestones.md)；两处冲突时以设计文档为准。本文件中的真实环境联调、测试基线与日历健壮性条目仍然有效。
+> 说明：本文件是日历多来源/多账号拆分完成后的 v1 路线图。TrayNest 已确定转向 v2 目标（标准协议同步内核 + 笔记/任务同步 + Windows 通知中心 Toast 桥），其总纲与里程碑见 [../design/architecture-v2.md](../design/architecture-v2.md) 和 [../design/milestones.md](../design/milestones.md)；两处冲突时以设计文档为准。本文件中的真实环境联调、测试基线与日历健壮性条目仍然有效。
 
 ## P0：真实环境联调与测试基线
 

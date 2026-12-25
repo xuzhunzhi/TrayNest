@@ -175,7 +175,7 @@ namespace ui
     inline float RH(const D2D1_RECT_F &r) { return r.bottom - r.top; }
 
     // Windows' taskbar calendar reads these two per-user entries for its secondary clocks.
-    // Keep this read-only: WinKlok follows the clocks configured by Windows and never changes them.
+    // Keep this read-only: TrayNest follows the clocks configured by Windows and never changes them.
     struct AdditionalClock
     {
         std::wstring label;

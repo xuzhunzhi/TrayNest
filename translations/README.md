@@ -1,10 +1,10 @@
-# WinKlok translations / WinKlok 多语言
+# TrayNest translations / TrayNest 多语言
 
-WinKlok ships with English, Simplified Chinese (`zh-CN`) and Traditional Chinese
+TrayNest ships with English, Simplified Chinese (`zh-CN`) and Traditional Chinese
 (`zh-TW`). Select the language in **Settings → General → Language**, or keep
 **Follow Windows**.
 
-WinKlok 内置英文、简体中文（`zh-CN`）和繁体中文（`zh-TW`）。可在
+TrayNest 内置英文、简体中文（`zh-CN`）和繁体中文（`zh-TW`）。可在
 **设置 → 常规设置 → 语言** 中切换，或保留“跟随系统”。
 
 ## Add a language without rebuilding / 无需重新编译添加语言

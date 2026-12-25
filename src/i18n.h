@@ -3,7 +3,7 @@
 #include <string>
 #include <string_view>
 
-// UI translation layer ported from the WinKlok Multilingual fork.
+// UI translation layer ported from the TrayNest Multilingual fork.
 // English literals are the lookup keys; missing rows fall back to English.
 namespace i18n
 {

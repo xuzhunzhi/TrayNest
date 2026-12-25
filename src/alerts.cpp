@@ -186,7 +186,7 @@ namespace ui
         a->ev = e;
         if (!e.isAlarm)
             a->height = 124.f + 42.f; // room for the +1 / +5 minute row
-        HWND h = CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_LAYERED, kUiClass, L"WinKlok alert",
+        HWND h = CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_LAYERED, kUiClass, L"TrayNest alert",
                                  WS_POPUP, 0, 0, 100, 100, nullptr, nullptr, ModInst(), a);
         if (!h)
         {
@@ -214,7 +214,7 @@ namespace ui
         a->items = missed;
         const int shown = (int)std::min<size_t>(missed.size(), 5);
         a->height = 66.f + 52.f * shown + (missed.size() > 5 ? 22.f : 0.f) + 52.f;
-        HWND h = CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_LAYERED, kUiClass, L"WinKlok missed", WS_POPUP, 0, 0,
+        HWND h = CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_LAYERED, kUiClass, L"TrayNest missed", WS_POPUP, 0, 0,
                                  100, 100, nullptr, nullptr, ModInst(), a);
         if (!h)
         {

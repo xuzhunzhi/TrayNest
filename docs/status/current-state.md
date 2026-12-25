@@ -4,7 +4,7 @@
 
 更新基准：代码已拆成 `src/` 多翻译单元，并完成日历多来源聚合与多账号支持。`WinKlok.wh.cpp` 由 `tools/amalgamate.py` 生成（当前约 29,000 行）；`src/` 中约 38 个文件 + `tools/amalgamate.py`。
 
-- 2026-12-25 追加：合并 `WinKlok Multilingual` fork 的 i18n（`src/i18n.h/.cpp`、内置 zh-CN/zh-TW 翻译表、`.wklang` 外置语言包、`Settings > General > Language`、`language` 设置键；元数据/README 采用 fork 身份 `winklok-multilingual` 1.4.0）。新增 UI/帮助/状态消息已补简繁翻译。笔记正文改为本地 Markdown 文件（默认 `Documents\WinKlok Notes`，`notesDir` 可改；旧笔记键一次性导出保留；`notes.dat` 不再存在），设置页新增 Notes folder 与 Language 行。
+- 2026-12-25 追加：从 `WinKlok Multilingual` fork 合并 i18n（`src/i18n.h/.cpp`、内置 zh-CN/zh-TW 翻译表、`.wklang` 外置语言包、`Settings > General > Language`、`language` 设置键），显示名改为 **TrayNest**（内部 `@id`/存储路径暂未改，仍是 `winklok-multilingual`）。新增 UI/帮助/状态消息已补简繁翻译。笔记正文改为本地 Markdown 文件（默认 `Documents\WinKlok Notes`，`notesDir` 可改；旧笔记键一次性导出保留；`notes.dat` 不再存在），设置页新增 Notes folder 与 Language 行。
 
 ## 已完成
 

@@ -1,6 +1,6 @@
 # 持久化与数据位置
 
-WinKlok 的数据分三类：Windhawk 键值存储、模组存储目录下的文件、以及只读外部数据（Windows 通知数据库）。
+TrayNest 的数据分三类：Windhawk 键值存储、模组存储目录下的文件、以及只读外部数据（Windows 通知数据库）。
 
 ## 1. Windhawk 键值存储
 
@@ -28,7 +28,7 @@ WinKlok 的数据分三类：Windhawk 键值存储、模组存储目录下的文
 | `tabOrder` | 页签顺序（每 3 bit 一个位置，Settings 固定最后） |
 | `stackCollapsed` | 通知叠在面板上方时，面板是否折叠为窄条 |
 | `calProviders` | 位图：参与聚合显示的日历来源（bit0 Local，bit1 Google，bit2 CalDAV，bit3 Outlook；默认 `0x0F`） |
-| `nfHidden` | WinKlok 里已忽略通知的键列表（不写回 Windows） |
+| `nfHidden` | TrayNest 里已忽略通知的键列表（不写回 Windows） |
 | `language` | 界面语言：空/未设置 = 跟随 Windows；`en`、`zh-CN`、`zh-TW` 或外置 `.wklang` 的 `code`（由 `td::Settings::Load/Save` 读写，经 `i18n::SetLanguageCode` / `CurrentCode`） |
 
 > 旧版 `calMode`（单模式）已不再使用，改由 `calProviders` 控制多来源显示。

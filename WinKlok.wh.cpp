@@ -1,11 +1,11 @@
 // ==WindhawkMod==
 // @id              winklok-multilingual
-// @name            WinKlok Multilingual
-// @description     Unofficial WinKlok fork with English, Simplified Chinese and Traditional Chinese UI, multi-source calendars (Local/Google/CalDAV/Outlook) and local Markdown notes. Based on WinKlok by Shifting Whistler.
+// @name            TrayNest
+// @description     Multilingual fork of WinKlok for Windows 11 with English, Simplified Chinese and Traditional Chinese UI, multi-source calendars (Local/Google/CalDAV/Outlook), tasks, local Markdown notes, stopwatch, timer, alarms and a notification panel. Based on WinKlok by Shifting Whistler.
 // @version         1.4.0
 // @author          XuZhunzhi
 // @github          https://github.com/xuzhunzhi
-// @homepage        https://github.com/xuzhunzhi/WinKlok
+// @homepage        https://github.com/xuzhunzhi/TrayNest
 // @license         GPL-3.0-or-later
 // @include         explorer.exe
 // @architecture    x86-64
@@ -14,18 +14,17 @@
 
 // ==WindhawkModReadme==
 /*
-# WinKlok Multilingual
+# TrayNest
 
-> **Unofficial fork / 非官方分支**
-> Based on [WinKlok](https://github.com/shifting-whistler/WinKlok) by Shifting Whistler.
-> This fork adds UI localization (English, 简体中文, 繁體中文) and external `.wklang` language packs,
+> **TrayNest — an unofficial multilingual fork of [WinKlok](https://github.com/shifting-whistler/WinKlok) by Shifting Whistler.**
+> It adds UI localization (English, 简体中文, 繁體中文) and external `.wklang` language packs,
 > multi-source calendars (Local / Google / CalDAV / Outlook) and local Markdown notes.
-> Do not enable it together with the official WinKlok mod; both replace the same taskbar clock.
+> Do not enable TrayNest together with the official WinKlok mod; both replace the same taskbar clock.
 > 请勿与官方 WinKlok 同时启用；两者都会接管任务栏时钟。
 > Upstream localization PR: https://github.com/shifting-whistler/WinKlok/pull/10 — closed without merging; the WinKlok author recommended keeping this as a fork.
 
 **A multifunctional notification center replacement mod for Windows 11.**
-WinKlok replaces the stock date/time flyout with a fast, native, Fluent-styled panel that
+TrayNest replaces the stock date/time flyout with a fast, native, Fluent-styled panel that
 combines a **Calendar, Stopwatch, Timer, Alarm, Tasks, Notes** and **Settings** in one place, plus its own **notification panel**, and puts
 live stopwatch and timer previews right next to the taskbar clock.
 
@@ -43,7 +42,7 @@ live stopwatch and timer previews right next to the taskbar clock.
 | **Everything in one panel** | Calendar, Stopwatch, Timer, Alarm, Notes and Settings, one click away from the clock. |
 | **Live taskbar previews** | A running stopwatch or timer is shown beside the clock with pause/play and reset buttons. |
 | **Smooth scrolling** | Mouse wheel, precision touchpad (tracked from raw two-finger movement with kinetic momentum), touch and pen share smooth scrolling. |
-| **Private by design** | No telemetry and no accounts. In Local mode WinKlok makes no background network requests. Network access happens only when you import an iCalendar (https) link, or connect a cloud calendar account (Google, CalDAV, Outlook) with your own credentials. Calendar data stays on your PC, in the mod's own storage folder (removed together with the mod; export to .ics to keep a copy). |
+| **Private by design** | No telemetry and no accounts. In Local mode TrayNest makes no background network requests. Network access happens only when you import an iCalendar (https) link, or connect a cloud calendar account (Google, CalDAV, Outlook) with your own credentials. Calendar data stays on your PC, in the mod's own storage folder (removed together with the mod; export to .ics to keep a copy). |
 
 ---
 
@@ -62,7 +61,7 @@ live stopwatch and timer previews right next to the taskbar clock.
 * Month, year and decade views, with smooth vertical month scrolling like the Windows calendar.
 * Today and the selected date are marked with your accent colour.
 * **Events**: a thin ring of coloured segments around every date that has events, a hover card (up to five events, then "+N more"), and a double-click editor with all-day, start/end, title, description, location, colour and **Repeat** (in Local mode: none, daily, weekly, monthly or yearly, kept at the same wall-clock time across daylight saving). When you edit a repeating event, choose **This event** (only that occurrence, which can get a repetition of its own) or **All events** (the whole series; set Repeat to None to stop repeating) at the top of the editor. Each local calendar (Settings > Calendar settings) can make new events repeat yearly by default, handy for birthdays and anniversaries.
-* **Local mode**: any number of local calendars (with a protected *WinKlok (default)* calendar), import of Google Takeout ZIPs, `.ics` files and iCalendar links (duplicate-safe, edits are kept), and `.ics` export.
+* **Local mode**: any number of local calendars (with a protected *TrayNest (default)* calendar), import of Google Takeout ZIPs, `.ics` files and iCalendar links (duplicate-safe, edits are kept), and `.ics` export.
 * **Google Calendar** (Settings > Calendar settings): two-way sync with your own Google Cloud OAuth Desktop client. Calendars you own can be deleted (the primary one can be emptied) from the same page; this needs the full `calendar` scope, see the Help section there.
 * **CalDAV**: iCloud (with an app-specific password), Nextcloud/ownCloud, Fastmail, mailbox.org, Posteo, Yandex, Zoho, Synology, Radicale, Baïkal, SOGo, Zimbra and other CalDAV servers. Enter the server URL, username and password; calendars and events sync both ways. Any number of CalDAV accounts can be added (different servers and usernames), each managed with its own Disconnect and Sync entries.
 * **Outlook Calendar** (Microsoft Graph): two-way sync with your own Microsoft Entra public-client app.
@@ -90,9 +89,9 @@ live stopwatch and timer previews right next to the taskbar clock.
 * View: All / Active / Done. Finished tasks sink under a dimmed *Completed tasks* heading with its own Delete button.
 
 ### Notification panel
-* The taskbar bell opens WinKlok's own notification panel instead of the Windows one: notifications grouped by app, relative times, dismiss one, dismiss a whole app, clear all, click to open the app.
-* The icon can be left or right of the date and time, and can be always on, off, or shown only while there are notifications. It shows the number of waiting notifications. A **Do not disturb** button (a bell with a strike through it) next to the settings gear switches Windows' own Do not disturb on and off, in the same *Priority only* mode as Windows: apps on your Windows priority list can still notify you, every other app is silenced. Your priority list is never changed, and the button follows what Windows is really applying (including automatic rules and focus sessions). **Important:** this button changes the real Windows *Do not disturb* setting, not a WinKlok-only state. WinKlok does not undo it: if Do not disturb is on when you disable, update or uninstall the mod, it stays on until you switch it off in Windows (*Settings > System > Notifications*) or with this button. This is intentional, so updating the mod never silently turns off a Do not disturb that you asked for. Notifications slide out when dismissed and the panel scrolls with the same momentum as the main panel.
-* In Settings > Notification settings choose **Separate panel** (the bell opens it on its own) or **Above WinKlok**: then the clock opens the WinKlok panel with the notifications stacked above it, sliding in from the right like the native flyout. A chevron in the tab bar folds the WinKlok panel into a slim strip so the notifications extend, and back (remembered).
+* The taskbar bell opens TrayNest's own notification panel instead of the Windows one: notifications grouped by app, relative times, dismiss one, dismiss a whole app, clear all, click to open the app.
+* The icon can be left or right of the date and time, and can be always on, off, or shown only while there are notifications. It shows the number of waiting notifications. A **Do not disturb** button (a bell with a strike through it) next to the settings gear switches Windows' own Do not disturb on and off, in the same *Priority only* mode as Windows: apps on your Windows priority list can still notify you, every other app is silenced. Your priority list is never changed, and the button follows what Windows is really applying (including automatic rules and focus sessions). **Important:** this button changes the real Windows *Do not disturb* setting, not a TrayNest-only state. TrayNest does not undo it: if Do not disturb is on when you disable, update or uninstall the mod, it stays on until you switch it off in Windows (*Settings > System > Notifications*) or with this button. This is intentional, so updating the mod never silently turns off a Do not disturb that you asked for. Notifications slide out when dismissed and the panel scrolls with the same momentum as the main panel.
+* In Settings > Notification settings choose **Separate panel** (the bell opens it on its own) or **Above TrayNest**: then the clock opens the TrayNest panel with the notifications stacked above it, sliding in from the right like the native flyout. A chevron in the tab bar folds the TrayNest panel into a slim strip so the notifications extend, and back (remembered).
 * Notifications are read locally from the Windows notification database (read-only copy, nothing leaves your PC). If Windows ever blocks that, the panel says so and offers the native one.
 
 ### Notes
@@ -120,22 +119,22 @@ tone for both timers and alarms.
 
 ## Getting started
 1. Install and enable the mod in Windhawk.
-2. WinKlok takes over the taskbar clock within a second or so. If the clock does not change, restart
+2. TrayNest takes over the taskbar clock within a second or so. If the clock does not change, restart
    Windows Explorer from Task Manager.
 3. Have fun...
 
 ## Tips
 * Scroll over the tab bar to reveal more tabs, or click a tab to slide it to the centre.
 * Right-click a timer preset to reveal its remove button.
-* WinKlok always hides the Windows notification bell while it runs. Its own notification icon is optional: turn it off in Settings and, with *Above WinKlok*, the clock still opens the notifications together with the panel.
+* TrayNest always hides the Windows notification bell while it runs. Its own notification icon is optional: turn it off in Settings and, with *Above TrayNest*, the clock still opens the notifications together with the panel.
 
 ## Compatibility
 * Windows 11 with the XAML taskbar, 64-bit only.
 * Do not combine with other mods that rebuild the taskbar clock area (for example *Taskbar Clock
   Customization*) until you have verified they coexist.
 * The panel always rests next to the taskbar (above a bottom taskbar, below a top one), even when it is set to auto-hide (it keeps clear of the area the taskbar occupies when shown).
-* WinKlok does not change the taskbar height. Use the *Taskbar height and icon size* mod for that.
-* To turn WinKlok off, disable the mod in Windhawk: the taskbar clock goes back to Windows immediately.
+* TrayNest does not change the taskbar height. Use the *Taskbar height and icon size* mod for that.
+* To turn TrayNest off, disable the mod in Windhawk: the taskbar clock goes back to Windows immediately.
 * If something misbehaves, enable logging for this mod in Windhawk and check the log.
 
 ## Languages
@@ -181,9 +180,9 @@ Made by **Shifting Whistler**. This unofficial multilingual fork is maintained b
 
 * GitHub: https://github.com/shifting-whistler
 * WinKlok Repo: https://github.com/shifting-whistler/WinKlok
-* Fork Repo: https://github.com/xuzhunzhi/WinKlok
+* TrayNest Repo: https://github.com/xuzhunzhi/TrayNest
 
-WinKlok is free and open source software released under the **GNU General Public License v3.0**
+TrayNest is free and open source software released under the **GNU General Public License v3.0**
 (or any later version). You are free to use, study, share and improve it under the terms of that licence.
 */
 // ==/WindhawkModReadme==
@@ -249,7 +248,7 @@ WinKlok is free and open source software released under the **GNU General Public
 #include <winrt/Windows.UI.Xaml.Media.h>
 
 // ============================================================================
-//  WinKlok  -  Copyright (C) 2026 Shifting Whistler
+//  TrayNest  -  Copyright (C) 2026 Shifting Whistler
 //  Released under the GNU General Public License v3.0 or later (GPL-3.0-or-later).
 //  This program is distributed in the hope that it will be useful, but WITHOUT ANY
 //  WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
@@ -291,15 +290,15 @@ WinKlok is free and open source software released under the **GNU General Public
 // ============================================================================
 
 // ---- product information ---------------------------------------------------
-#define WK_NAME L"WinKlok"
+#define WK_NAME L"TrayNest"
 #define WK_VERSION L"1.4.0"
 #define WK_DEVELOPER L"Shifting Whistler"
 #define WK_COPYRIGHT L"\u00A9 2026 Shifting Whistler"
 #define WK_LICENSE L"GPL-3.0-or-later"
-#define WK_TAGLINE L"A calmer, smarter clock mod for Windows 11 taskbar."
+#define WK_TAGLINE L"A calmer, smarter taskbar hub for Windows 11."
 #define WK_WINDHAWK_URL L"https://windhawk.net/mods/winklok-multilingual"
-#define WK_GITHUB_URL L"https://github.com/xuzhunzhi/WinKlok"
-#define WK_ISSUES_URL L"https://github.com/xuzhunzhi/WinKlok/issues/new/choose" // bug reports and feature suggestions
+#define WK_GITHUB_URL L"https://github.com/xuzhunzhi/TrayNest"
+#define WK_ISSUES_URL L"https://github.com/xuzhunzhi/TrayNest/issues/new/choose" // bug reports and feature suggestions
 
 inline std::atomic<bool> g_shuttingDown{false}; // mod is being unloaded (shared by every translation unit)
 
@@ -323,7 +322,7 @@ inline bool WkActive()
 #include <string>
 #include <string_view>
 
-// UI translation layer ported from the WinKlok Multilingual fork.
+// UI translation layer ported from the TrayNest Multilingual fork.
 // English literals are the lookup keys; missing rows fall back to English.
 namespace i18n
 {
@@ -399,7 +398,7 @@ namespace td
         std::atomic<int> timerSound{kTimerSound};        // default sound when a timer ends
         std::atomic<int> alarmSound{kDefaultAlarmSound}; // default sound for new alarms (follows the last saved alarm)
         std::atomic<int> alarmSnooze{10};                // default snooze (minutes) for new alarms (follows the last saved alarm)
-        std::atomic<int> notifMode{0};                   // 0 = own notification panel, 1 = opens above the WinKlok panel
+        std::atomic<int> notifMode{0};                   // 0 = own notification panel, 1 = opens above the TrayNest panel
         std::atomic<int> tabMask{kAllTabsMask};          // bit per tab id: shown in the tab bar (Settings is always shown)
         bool sys24 = false;
 
@@ -483,7 +482,7 @@ namespace td
         std::wstring name; // a timer's own name (empty when it had none), for the +1 / +5 minute buttons of its popup
     };
 
-    // An alarm or timer that came due while the device (or WinKlok) was off or asleep.
+    // An alarm or timer that came due while the device (or TrayNest) was off or asleep.
     struct MissedItem
     {
         bool isAlarm = false;
@@ -1312,7 +1311,7 @@ namespace ui
     inline float RH(const D2D1_RECT_F &r) { return r.bottom - r.top; }
 
     // Windows' taskbar calendar reads these two per-user entries for its secondary clocks.
-    // Keep this read-only: WinKlok follows the clocks configured by Windows and never changes them.
+    // Keep this read-only: TrayNest follows the clocks configured by Windows and never changes them.
     struct AdditionalClock
     {
         std::wstring label;
@@ -2314,7 +2313,7 @@ namespace ui
     // Calendar month grid: a narrow week-number column, then seven equal day cells, inside the 16 px side margins.
     inline constexpr float kCalWeekX = 16.f, kCalWeekW = 32.f, kCalGridX = 48.f, kCalCell = 44.f;
     inline constexpr float kPanelH = 488.f;                                                             // calendar: the page fills it (see CalLay), with or without the seconds clock
-    inline constexpr float kTabH = 46.f, kCollapsedH = 46.f;                                            // kCollapsedH: the slim strip the WinKlok panel folds into beside the notifications
+    inline constexpr float kTabH = 46.f, kCollapsedH = 46.f;                                            // kCollapsedH: the slim strip the TrayNest panel folds into beside the notifications
     inline constexpr float kTodoDropH = 46.f, kTodoRow = 40.f, kTodoPitch = 44.f, kTodoSectionH = 34.f; // tasks geometry
     inline constexpr float kLapRegionTop = 258.f, kLapTop = 292.f, kLapRow = 36.f;
     enum TabId
@@ -3059,7 +3058,7 @@ namespace ui
         bool Create()
         {
             HINSTANCE inst = ModInst();
-            CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_LAYERED, kUiClass, L"WinKlok", WS_POPUP | WS_CLIPCHILDREN,
+            CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_LAYERED, kUiClass, L"TrayNest", WS_POPUP | WS_CLIPCHILDREN,
                             0, 0, 100, 100, nullptr, nullptr, inst, this);
             if (!hwnd)
                 return false;
@@ -4998,7 +4997,7 @@ namespace ui
             else
             {
                 NotifCloseStandalone();
-                ShowPanel(noAct, td::g_set.notifMode.load() == 1); // "Above WinKlok": the clock opens the whole stack
+                ShowPanel(noAct, td::g_set.notifMode.load() == 1); // "Above TrayNest": the clock opens the whole stack
             }
         }
 
@@ -6708,7 +6707,7 @@ namespace ui
             link(L"Open Google Takeout", L"https://takeout.google.com/");
             step(L"One calendar as a link: in Google Calendar open Settings, choose the calendar, then Integrate calendar. Copy the \u201CPublic address in iCal format\u201D or the \u201CSecret address in iCal format\u201D and paste it next to Import link. The link is downloaded once; press Refresh on the calendar to update it. Keep secret addresses private.", true);
             link(L"Open Google Calendar settings", L"https://calendar.google.com/calendar/r/settings");
-            step(L"Re-importing the same file or link never creates duplicates, and events you edited here are kept. To get a file out of WinKlok, open a calendar and press Export .ics.", true);
+            step(L"Re-importing the same file or link never creates duplicates, and events you edited here are kept. To get a file out of TrayNest, open a calendar and press Export .ics.", true);
             link(L"Google Calendar Help Center", L"https://support.google.com/calendar");
             section(L"Set up Google Calendar Sync", false);
             step(L"Create a project in the Google Cloud Console (any name).", true);
@@ -6725,7 +6724,7 @@ namespace ui
                 Fill(RF(x0, yy + 2.f, w0, 1.f), pal.border);
             yy += 12.f;
             section(L"Set up CalDAV (iCloud, Nextcloud, Fastmail, Posteo, Yandex, Zoho, \u2026)", false);
-            step(L"iCloud: open your Apple Account, sign in, and under Sign-In and Security choose App-Specific Passwords. Generate one for WinKlok. Use https://caldav.icloud.com/ as the server URL.", true);
+            step(L"iCloud: open your Apple Account, sign in, and under Sign-In and Security choose App-Specific Passwords. Generate one for TrayNest. Use https://caldav.icloud.com/ as the server URL.", true);
             link(L"Open Apple Account", L"https://appleid.apple.com/account/manage");
             step(L"Other servers: Nextcloud https://your-host/remote.php/dav/ , Fastmail https://caldav.fastmail.com/ , Yandex https://caldav.yandex.ru/ , Zoho from Settings > Synchronize > CalDAV, or the CalDAV URL from your provider. Use an app password where the provider requires one.", false);
             step(L"Enter the server URL, your username / Apple ID and password, press Save credentials, then Connect account.", false);
@@ -6740,7 +6739,7 @@ namespace ui
             if (draw)
                 Fill(RF(x0, yy + 2.f, w0, 1.f), pal.border);
             yy += 12.f;
-            const wchar_t *note = L"WinKlok contains no credentials of its own. Yours are stored encrypted for your Windows account and are only sent to the service you connect.";
+            const wchar_t *note = L"TrayNest contains no credentials of its own. Yours are stored encrypted for your Windows account and are only sent to the service you connect.";
             const float nh = WrapH(note, 11.f, w0);
             if (draw)
                 Text(note, RF(x0, yy, w0, nh), 11.f, 400, pal.sub, 0, 0, false, true);
@@ -7715,7 +7714,7 @@ namespace ui
         }
 
         // ---------------------------------------------------------------- stacked mode: collapse / extend
-        // With the notification panel above, the WinKlok panel can fold into a slim strip (date + chevron) and the
+        // With the notification panel above, the TrayNest panel can fold into a slim strip (date + chevron) and the
         // notification panel grows into the room it frees, like the native flyout. The choice is remembered.
         bool stackMode = false, collapsed = false;
         float stackK = 0.f; // 0 = full panel, 1 = strip
@@ -8200,7 +8199,7 @@ namespace ui
             float y = 92.f;
             SettingRow(y, 70, L"Notification panel", L"");
             Chip(RF(30, y + 36, 150, 26), ID_ST_NOTIFMODE, 0, L"Separate panel", S.notifMode.load() == 0);
-            Chip(RF(192, y + 36, 150, 26), ID_ST_NOTIFMODE, 1, L"Above WinKlok", S.notifMode.load() == 1);
+            Chip(RF(192, y + 36, 150, 26), ID_ST_NOTIFMODE, 1, L"Above TrayNest", S.notifMode.load() == 1);
             y += 78;
             SettingRow(y, 88, L"Notification icon", L"Off, always shown, or only with notifications");
             Chip(RF(30, y + 52, 98, 26), ID_ST_BELL, 0, L"Off", S.showBell.load() == 0);
@@ -8269,7 +8268,7 @@ namespace ui
         void BackupExport()
         {
             std::wstring path;
-            if (!cal::PickSaveFile(hwnd, L"WinKlok backup.wkbak", path, L"WinKlok backup (*.wkbak)\0*.wkbak\0", L"wkbak", L"Export WinKlok data"))
+            if (!cal::PickSaveFile(hwnd, L"TrayNest backup.wkbak", path, L"TrayNest backup (*.wkbak)\0*.wkbak\0", L"wkbak", L"Export TrayNest data"))
                 return;
             FlushNote();
             std::wstring o = L"WKBACKUP1\n";
@@ -8286,18 +8285,18 @@ namespace ui
         void BackupRestore()
         {
             std::wstring path;
-            if (!cal::PickOpenFile(hwnd, path, L"WinKlok backup (*.wkbak)\0*.wkbak\0All files\0*.*\0", L"Restore WinKlok data"))
+            if (!cal::PickOpenFile(hwnd, path, L"TrayNest backup (*.wkbak)\0*.wkbak\0All files\0*.*\0", L"Restore TrayNest data"))
                 return;
             std::string raw;
             const size_t cut = cal::ReadFileAll(path, raw, 64u << 20) ? raw.find("\nCAL\n") : std::string::npos;
             if (cut == std::string::npos || raw.compare(0, 10, "WKBACKUP1\n") != 0)
             {
-                SetStatus(L"This is not a WinKlok backup");
+                SetStatus(L"This is not a TrayNest backup");
                 return;
             }
             {
                 cal::ModalGuard mg;
-                if (MessageBoxW(hwnd, i18n::Tr(L"Replace your notes, tasks, alarms, timer presets and local calendars with this backup?"), L"WinKlok",
+                if (MessageBoxW(hwnd, i18n::Tr(L"Replace your notes, tasks, alarms, timer presets and local calendars with this backup?"), L"TrayNest",
                                 MB_YESNO | MB_ICONQUESTION) != IDYES)
                     return;
             }
@@ -9523,7 +9522,7 @@ namespace ui
     public:
         static constexpr float kHeaderH = 56.f, kMaxH = 560.f, kMinH = 220.f;
         float panelH = 520.f;
-        bool stacked = false; // opened together with the WinKlok panel, above it
+        bool stacked = false; // opened together with the TrayNest panel, above it
 
         std::vector<wpn::Item> items;
         bool loaded = false, available = false; // loaded: a first read has finished (the panel stays blank until then)
@@ -9627,7 +9626,7 @@ namespace ui
 
         bool Create()
         {
-            CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_LAYERED, kUiClass, L"WinKlok notifications", WS_POPUP, 0, 0, 100, 100,
+            CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_LAYERED, kUiClass, L"TrayNest notifications", WS_POPUP, 0, 0, 100, 100,
                             nullptr, nullptr, ModInst(), this);
             if (!hwnd)
                 return false;
@@ -9918,7 +9917,7 @@ namespace ui
                 return;
             stacked = false;
             syncFollower = false;
-            slideHorizontal = false; // on its own it rises from the taskbar like the WinKlok panel
+            slideHorizontal = false; // on its own it rises from the taskbar like the TrayNest panel
             slideUseClip = true;
             Prepare(mi);
             int topLine = 0;
@@ -9935,7 +9934,7 @@ namespace ui
             BeginOpenAnimation(x, y, w, h, false);
             RouteTouchpadTo(hwnd);
         }
-        // Above the WinKlok panel (same left edge and width), with the usual gap between two cards.
+        // Above the TrayNest panel (same left edge and width), with the usual gap between two cards.
         void ShowAbove(HMONITOR mon, const MONITORINFO &mi, int panelX, int panelY, int panelW, int bandTop, bool noAct, bool together = false)
         {
             stacked = true;
@@ -9978,7 +9977,7 @@ namespace ui
                 Hide();
         }
 
-        // Taller when the WinKlok panel below is folded into its strip: the card extends into the freed room.
+        // Taller when the TrayNest panel below is folded into its strip: the card extends into the freed room.
         float StackMaxH() const { return g_panel && g_panel->collapsed ? kMaxH : 460.f; }
         // The panel below changed height (collapse / extend): keep the card sitting above it, resizing to fit.
         void FollowStack(int panelX, int panelY, int panelW)
@@ -10156,7 +10155,7 @@ namespace ui
                 if (!available)
                 {
                     Text(L"Can\u2019t read Windows notifications", RF(16, cy + 10, kPanelW - 32, 24), 14.f, 600, pal.text, 1, 1);
-                    Text(L"WinKlok couldn\u2019t open the notification list on this PC.", RF(24, cy + 34, kPanelW - 48, 36), 12.f, 400, pal.sub, 1, 0, false, true);
+                    Text(L"TrayNest couldn\u2019t open the notification list on this PC.", RF(24, cy + 34, kPanelW - 48, 36), 12.f, 400, pal.sub, 1, 0, false, true);
                     Btn(RF(kPanelW / 2 - 100, cy + 80, 200, 34), ID_NF_OPENWIN, 0, L"Open Windows notifications", 0, 12.5f);
                 }
                 else
@@ -10611,12 +10610,12 @@ static const WkLangEntry kLangZhCN[] = {
     {L"Enable the Google Calendar API", L"启用 Google Calendar API"},
     {L"Open the OAuth consent screen", L"打开 OAuth 同意屏幕"},
     {L"Open Credentials", L"打开凭据"},
-    {L"WinKlok contains no credentials of its own. Yours are stored encrypted for your Windows account and are only sent to Google.", L"WinKlok 本身不包含任何凭据。你的凭据会为你的 Windows 账户加密存储，并且只会发送给 Google。"},
+    {L"TrayNest contains no credentials of its own. Yours are stored encrypted for your Windows account and are only sent to Google.", L"TrayNest 本身不包含任何凭据。你的凭据会为你的 Windows 账户加密存储，并且只会发送给 Google。"},
 
     // Calendar help (long paragraphs)
     {L"All calendars at once: open Google Takeout, press \u201CDeselect all\u201D, tick Calendar, then Create export. Download the ZIP and choose it under Import file. Every calendar inside is added separately.", L"一次导入所有日历：打开 Google Takeout，点击“取消全选”，勾选“日历”，然后创建导出。下载 ZIP 并在“导入文件”下选择它。其中的每个日历都会单独添加。"},
     {L"One calendar as a link: in Google Calendar open Settings, choose the calendar, then Integrate calendar. Copy the \u201CPublic address in iCal format\u201D or the \u201CSecret address in iCal format\u201D and paste it next to Import link. The link is downloaded once; press Refresh on the calendar to update it. Keep secret addresses private.", L"以链接导入单个日历：在 Google 日历中打开“设置”，选择该日历，然后选择“整合日历”。复制“iCal 格式的公开地址”或“iCal 格式的私密地址”，并粘贴到“导入链接”旁。链接只会下载一次；在该日历上按“刷新”即可更新。请妥善保管私密地址。"},
-    {L"Re-importing the same file or link never creates duplicates, and events you edited here are kept. To get a file out of WinKlok, open a calendar and press Export .ics.", L"重新导入同一文件或链接不会产生重复项，你在此编辑过的事件会被保留。要将文件从 WinKlok 导出，请打开一个日历并按“导出 .ics”。"},
+    {L"Re-importing the same file or link never creates duplicates, and events you edited here are kept. To get a file out of TrayNest, open a calendar and press Export .ics.", L"重新导入同一文件或链接不会产生重复项，你在此编辑过的事件会被保留。要将文件从 TrayNest 导出，请打开一个日历并按“导出 .ics”。"},
     {L"Configure the OAuth consent screen: choose External, enter an app name and your e-mail, and add your own Google account under Test users. While the app stays in Testing, Google asks you to sign in again every 7 days.", L"配置 OAuth 同意屏幕：选择“外部”，输入应用名称和你的电子邮件，并在“测试用户”下添加你自己的 Google 账户。当应用处于“测试”状态时，Google 会每 7 天要求你重新登录。"},
     {L"On the consent screen open Data access, choose Add or remove scopes and tick: .../auth/calendar (See, edit, share and permanently delete all calendars). This one scope covers events, the calendar list and deleting calendars.", L"在同意屏幕上打开“数据访问”，选择“添加或移除范围”，然后勾选：.../auth/calendar（查看、编辑、共享和永久删除所有日历）。这一个范围涵盖事件、日历列表和删除日历。"},
     {L"Open Credentials, choose Create credentials > OAuth client ID, set the application type to Desktop app and create it. Copy the Client ID and the Client secret.", L"打开“凭据”，选择“创建凭据”>“OAuth 客户端 ID”，将应用类型设为“桌面应用”并创建。复制客户端 ID 和客户端密钥。"},
@@ -10672,7 +10671,7 @@ static const WkLangEntry kLangZhCN[] = {
     {L"Last synced at %s.", L"上次同步：%s。"},
     {L"No account connected.", L"未连接账户。"},
     {L"Waiting for you to approve access in your browser\u2026", L"正在等待你在浏览器中批准访问\u2026"},
-    {L"You can close this tab and return to WinKlok.", L"你可以关闭此标签页并返回 WinKlok。"},
+    {L"You can close this tab and return to TrayNest.", L"你可以关闭此标签页并返回 TrayNest。"},
     {L"Access was not granted.", L"未授予访问权限。"},
     {L"Google returned an error: ", L"Google 返回错误："},
     {L"\nWarning: the changes could not be saved to disk.", L"\n警告：更改无法保存到磁盘。"},
@@ -10686,7 +10685,7 @@ static const WkLangEntry kLangZhCN[] = {
     {L"Exported %d event.", L"已导出 %d 个事件。"},
     {L"Exported %d events.", L"已导出 %d 个事件。"},
     {L"Enter your Client ID and Client Secret, then connect again.", L"请输入客户端 ID 和密钥，然后重新连接。"},
-    {L"Offline: could not reach Google. WinKlok will retry.", L"离线：无法连接 Google。WinKlok 将重试。"},
+    {L"Offline: could not reach Google. TrayNest will retry.", L"离线：无法连接 Google。TrayNest 将重试。"},
     {L"Offline: could not reach Google.", L"离线：无法连接 Google。"},
     {L"Offline: changes are saved here and will sync when Google is reachable.", L"离线：更改已保存在此处，待 Google 可连接时会同步。"},
     {L"Google is busy (HTTP %d). Will retry.", L"Google 繁忙 (HTTP %d)。将重试。"},
@@ -10761,7 +10760,7 @@ static const WkLangEntry kLangZhCN[] = {
     {L"Calendar files (*.zip;*.ics)", L"日历文件 (*.zip;*.ics)"},
     {L"iCalendar (*.ics)", L"iCalendar (*.ics)"},
     {L"Markdown (*.md)", L"Markdown (*.md)"},
-    {L"WinKlok backup (*.wkbak)", L"WinKlok 备份 (*.wkbak)"},
+    {L"TrayNest backup (*.wkbak)", L"TrayNest 备份 (*.wkbak)"},
 
     // Tasks
     {L"The task list is full", L"任务列表已满"},
@@ -10779,7 +10778,7 @@ static const WkLangEntry kLangZhCN[] = {
     {L"Events, calendars, import and Google sync", L"事件、日历、导入和 Google 同步"},
     {L"Sync time now", L"立即同步时间"},
     {L"Syncing time\u2026", L"正在同步时间\u2026"},
-    {L"About WinKlok", L"关于 WinKlok"},
+    {L"About TrayNest", L"关于 TrayNest"},
     {L"Version", L"版本"},
     {L"Developer", L"开发者"},
     {L"License", L"许可证"},
@@ -10797,7 +10796,7 @@ static const WkLangEntry kLangZhCN[] = {
     {L"Left of the clock", L"时钟左侧"},
     {L"Right of the clock", L"时钟右侧"},
     {L"Separate panel", L"独立面板"},
-    {L"Above WinKlok", L"显示在 WinKlok 上方"},
+    {L"Above TrayNest", L"显示在 TrayNest 上方"},
 
     // General settings
     {L"Taskbar previews", L"任务栏预览"},
@@ -10832,13 +10831,13 @@ static const WkLangEntry kLangZhCN[] = {
     // Backup and restore
     {L"Backup saved", L"备份已保存"},
     {L"Could not write the file", L"无法写入文件"},
-    {L"Export WinKlok data", L"导出 WinKlok 数据"},
-    {L"Restore WinKlok data", L"恢复 WinKlok 数据"},
-    {L"This is not a WinKlok backup", L"这不是 WinKlok 备份"},
+    {L"Export TrayNest data", L"导出 TrayNest 数据"},
+    {L"Restore TrayNest data", L"恢复 TrayNest 数据"},
+    {L"This is not a TrayNest backup", L"这不是 TrayNest 备份"},
     {L"Replace your notes, tasks, alarms, timer presets and local calendars with this backup?", L"要用此备份替换你的笔记、任务、闹钟、计时器预设和本地日历吗？"},
     {L"The calendars in this backup could not be read", L"无法读取此备份中的日历"},
     {L"Backup restored", L"备份已恢复"},
-    {L"WinKlok backup", L"WinKlok 备份"},
+    {L"TrayNest backup", L"TrayNest 备份"},
     {L"All files", L"所有文件"},
 
     // Time sync
@@ -10850,7 +10849,7 @@ static const WkLangEntry kLangZhCN[] = {
     {L"Notifications", L"通知"},
     {L"Clear all", L"全部清除"},
     {L"Can\u2019t read Windows notifications", L"无法读取 Windows 通知"},
-    {L"WinKlok couldn\u2019t open the notification list on this PC.", L"WinKlok 无法在此电脑上打开通知列表。"},
+    {L"TrayNest couldn\u2019t open the notification list on this PC.", L"TrayNest 无法在此电脑上打开通知列表。"},
     {L"Open Windows notifications", L"打开 Windows 通知"},
     {L"No new notifications", L"没有新通知"},
     {L"Do not disturb is on", L"勿扰模式已开启"},
@@ -10899,7 +10898,7 @@ static const WkLangEntry kLangZhCN[] = {
     {L"+%d more", L"+%d 项"},
     {L"+ %d more", L"+ %d 项"},
     {L" %d more", L" 另外 %d 项"},
-    // ---- WinKlok additions: multi-source calendars, notes vault ----
+    // ---- TrayNest additions: multi-source calendars, notes vault ----
     {L"A link is downloaded once. Use Refresh on that calendar to fetch it again. Export is on each local calendar.", L"链接只会下载一次。使用该日历上的“刷新”可再次获取。每个本地日历都有导出。"},
     {L"Application (client) ID", L"应用程序（客户端）ID"},
     {L"Backup restored, but notes could not be written", L"备份已恢复，但笔记无法写入"},
@@ -10982,10 +10981,10 @@ static const WkLangEntry kLangZhCN[] = {
     {L"The Outlook sign-in expired. Connect the account again.", L"Outlook 登录已过期。请重新连接账号。"},
     {L"Username / Apple ID", L"用户名 / Apple ID"},
     {L"Username saved. Type to replace", L"用户名已保存，输入以替换"},
-    {L"WinKlok contains no credentials of its own. Yours are stored encrypted for your Windows account and are only sent to the service you connect.", L"WinKlok 本身不包含任何凭据。你的凭据会为你的 Windows 账户加密存储，并且只会发送给你所连接的服务。"},
+    {L"TrayNest contains no credentials of its own. Yours are stored encrypted for your Windows account and are only sent to the service you connect.", L"TrayNest 本身不包含任何凭据。你的凭据会为你的 Windows 账户加密存储，并且只会发送给你所连接的服务。"},
     {L"iCalendar (*.ics)\\0*.ics\\0", L"iCalendar (*.ics)"},
-    {L"iCloud: open your Apple Account, sign in, and under Sign-In and Security choose App-Specific Passwords. Generate one for WinKlok. Use https://caldav.icloud.com/ as the server URL.", L"iCloud：打开 Apple 账户并登录，在“登录与安全”中选择“App 专用密码”，为 WinKlok 生成一个。服务器 URL 使用 https://caldav.icloud.com/。"},
-    // ---- WinKlok additions (continued) ----
+    {L"iCloud: open your Apple Account, sign in, and under Sign-In and Security choose App-Specific Passwords. Generate one for TrayNest. Use https://caldav.icloud.com/ as the server URL.", L"iCloud：打开 Apple 账户并登录，在“登录与安全”中选择“App 专用密码”，为 TrayNest 生成一个。服务器 URL 使用 https://caldav.icloud.com/。"},
+    // ---- TrayNest additions (continued) ----
     {L"Choose the notes folder", L"选择笔记文件夹"},
     {L"Read-only calendar. Colour changes are stored locally.", L"只读日历。颜色更改仅保存在本地。"},
     {L"Colour changes are stored locally.", L"颜色更改仅保存在本地。"},
@@ -11138,12 +11137,12 @@ static const WkLangEntry kLangZhTW[] = {
     {L"Enable the Google Calendar API", L"啟用 Google Calendar API"},
     {L"Open the OAuth consent screen", L"開啟 OAuth 同意畫面"},
     {L"Open Credentials", L"開啟憑證"},
-    {L"WinKlok contains no credentials of its own. Yours are stored encrypted for your Windows account and are only sent to Google.", L"WinKlok 本身不包含任何認證。你的認證會為你的 Windows 帳戶加密儲存，且只會傳送給 Google。"},
+    {L"TrayNest contains no credentials of its own. Yours are stored encrypted for your Windows account and are only sent to Google.", L"TrayNest 本身不包含任何認證。你的認證會為你的 Windows 帳戶加密儲存，且只會傳送給 Google。"},
 
     // Calendar help (long paragraphs)
     {L"All calendars at once: open Google Takeout, press \u201CDeselect all\u201D, tick Calendar, then Create export. Download the ZIP and choose it under Import file. Every calendar inside is added separately.", L"一次匯入所有日曆：開啟 Google Takeout，點選「取消全選」，勾選「日曆」，然後建立匯出。下載 ZIP 並在「匯入檔案」下選擇它。其中的每個日曆都會分別新增。"},
     {L"One calendar as a link: in Google Calendar open Settings, choose the calendar, then Integrate calendar. Copy the \u201CPublic address in iCal format\u201D or the \u201CSecret address in iCal format\u201D and paste it next to Import link. The link is downloaded once; press Refresh on the calendar to update it. Keep secret addresses private.", L"以連結匯入單一日曆：在 Google 日曆中開啟「設定」，選擇該日曆，然後選擇「整合日曆」。複製「iCal 格式的公開網址」或「iCal 格式的私密網址」，並貼到「匯入連結」旁。連結只會下載一次；在該日曆上按「重新整理」即可更新。請妥善保管私密網址。"},
-    {L"Re-importing the same file or link never creates duplicates, and events you edited here are kept. To get a file out of WinKlok, open a calendar and press Export .ics.", L"重新匯入同一檔案或連結不會產生重複項目，你在此編輯過的活動會被保留。若要從 WinKlok 匯出檔案，請開啟一個日曆並按「匯出 .ics」。"},
+    {L"Re-importing the same file or link never creates duplicates, and events you edited here are kept. To get a file out of TrayNest, open a calendar and press Export .ics.", L"重新匯入同一檔案或連結不會產生重複項目，你在此編輯過的活動會被保留。若要從 TrayNest 匯出檔案，請開啟一個日曆並按「匯出 .ics」。"},
     {L"Configure the OAuth consent screen: choose External, enter an app name and your e-mail, and add your own Google account under Test users. While the app stays in Testing, Google asks you to sign in again every 7 days.", L"設定 OAuth 同意畫面：選擇「外部」，輸入應用程式名稱與你的電子郵件，並在「測試使用者」下新增你自己的 Google 帳戶。當應用程式處於「測試」狀態時，Google 會每 7 天要求你重新登入。"},
     {L"On the consent screen open Data access, choose Add or remove scopes and tick: .../auth/calendar (See, edit, share and permanently delete all calendars). This one scope covers events, the calendar list and deleting calendars.", L"在同意畫面上開啟「資料存取」，選擇「新增或移除範圍」，然後勾選：.../auth/calendar（查看、編輯、共用和永久刪除所有日曆）。這一個範圍涵蓋活動、日曆清單和刪除日曆。"},
     {L"Open Credentials, choose Create credentials > OAuth client ID, set the application type to Desktop app and create it. Copy the Client ID and the Client secret.", L"開啟「憑證」，選擇「建立憑證」>「OAuth 用戶端 ID」，將應用程式類型設為「桌面應用程式」並建立。複製用戶端 ID 與用戶端密鑰。"},
@@ -11199,7 +11198,7 @@ static const WkLangEntry kLangZhTW[] = {
     {L"Last synced at %s.", L"上次同步：%s。"},
     {L"No account connected.", L"未連結帳戶。"},
     {L"Waiting for you to approve access in your browser\u2026", L"正在等待你在瀏覽器中核准存取\u2026"},
-    {L"You can close this tab and return to WinKlok.", L"你可以關閉此分頁並返回 WinKlok。"},
+    {L"You can close this tab and return to TrayNest.", L"你可以關閉此分頁並返回 TrayNest。"},
     {L"Access was not granted.", L"未授予存取權限。"},
     {L"Google returned an error: ", L"Google 傳回錯誤："},
     {L"\nWarning: the changes could not be saved to disk.", L"\n警告：變更無法儲存到磁碟。"},
@@ -11213,7 +11212,7 @@ static const WkLangEntry kLangZhTW[] = {
     {L"Exported %d event.", L"已匯出 %d 個活動。"},
     {L"Exported %d events.", L"已匯出 %d 個活動。"},
     {L"Enter your Client ID and Client Secret, then connect again.", L"請輸入用戶端 ID 與密鑰，然後重新連結。"},
-    {L"Offline: could not reach Google. WinKlok will retry.", L"離線：無法連線至 Google。WinKlok 將重試。"},
+    {L"Offline: could not reach Google. TrayNest will retry.", L"離線：無法連線至 Google。TrayNest 將重試。"},
     {L"Offline: could not reach Google.", L"離線：無法連線至 Google。"},
     {L"Offline: changes are saved here and will sync when Google is reachable.", L"離線：變更已儲存在此處，待 Google 可連線時會同步。"},
     {L"Google is busy (HTTP %d). Will retry.", L"Google 忙碌 (HTTP %d)。將重試。"},
@@ -11288,7 +11287,7 @@ static const WkLangEntry kLangZhTW[] = {
     {L"Calendar files (*.zip;*.ics)", L"日曆檔案 (*.zip;*.ics)"},
     {L"iCalendar (*.ics)", L"iCalendar (*.ics)"},
     {L"Markdown (*.md)", L"Markdown (*.md)"},
-    {L"WinKlok backup (*.wkbak)", L"WinKlok 備份 (*.wkbak)"},
+    {L"TrayNest backup (*.wkbak)", L"TrayNest 備份 (*.wkbak)"},
 
     // Tasks
     {L"The task list is full", L"待辦事項清單已滿"},
@@ -11306,7 +11305,7 @@ static const WkLangEntry kLangZhTW[] = {
     {L"Events, calendars, import and Google sync", L"活動、日曆、匯入與 Google 同步"},
     {L"Sync time now", L"立即同步時間"},
     {L"Syncing time\u2026", L"正在同步時間\u2026"},
-    {L"About WinKlok", L"關於 WinKlok"},
+    {L"About TrayNest", L"關於 TrayNest"},
     {L"Version", L"版本"},
     {L"Developer", L"開發者"},
     {L"License", L"授權條款"},
@@ -11324,7 +11323,7 @@ static const WkLangEntry kLangZhTW[] = {
     {L"Left of the clock", L"時鐘左側"},
     {L"Right of the clock", L"時鐘右側"},
     {L"Separate panel", L"獨立面板"},
-    {L"Above WinKlok", L"顯示在 WinKlok 上方"},
+    {L"Above TrayNest", L"顯示在 TrayNest 上方"},
 
     // General settings
     {L"Taskbar previews", L"工作列預覽"},
@@ -11359,13 +11358,13 @@ static const WkLangEntry kLangZhTW[] = {
     // Backup and restore
     {L"Backup saved", L"備份已儲存"},
     {L"Could not write the file", L"無法寫入檔案"},
-    {L"Export WinKlok data", L"匯出 WinKlok 資料"},
-    {L"Restore WinKlok data", L"還原 WinKlok 資料"},
-    {L"This is not a WinKlok backup", L"這不是 WinKlok 備份"},
+    {L"Export TrayNest data", L"匯出 TrayNest 資料"},
+    {L"Restore TrayNest data", L"還原 TrayNest 資料"},
+    {L"This is not a TrayNest backup", L"這不是 TrayNest 備份"},
     {L"Replace your notes, tasks, alarms, timer presets and local calendars with this backup?", L"要用此備份取代你的備忘錄、待辦事項、鬧鐘、計時器預設與本機日曆嗎？"},
     {L"The calendars in this backup could not be read", L"無法讀取此備份中的日曆"},
     {L"Backup restored", L"備份已還原"},
-    {L"WinKlok backup", L"WinKlok 備份"},
+    {L"TrayNest backup", L"TrayNest 備份"},
     {L"All files", L"所有檔案"},
 
     // Time sync
@@ -11377,7 +11376,7 @@ static const WkLangEntry kLangZhTW[] = {
     {L"Notifications", L"通知"},
     {L"Clear all", L"全部清除"},
     {L"Can\u2019t read Windows notifications", L"無法讀取 Windows 通知"},
-    {L"WinKlok couldn\u2019t open the notification list on this PC.", L"WinKlok 無法在此電腦上開啟通知清單。"},
+    {L"TrayNest couldn\u2019t open the notification list on this PC.", L"TrayNest 無法在此電腦上開啟通知清單。"},
     {L"Open Windows notifications", L"開啟 Windows 通知"},
     {L"No new notifications", L"沒有新通知"},
     {L"Do not disturb is on", L"勿擾模式已開啟"},
@@ -11426,7 +11425,7 @@ static const WkLangEntry kLangZhTW[] = {
     {L"+%d more", L"+%d 項"},
     {L"+ %d more", L"+ %d 項"},
     {L" %d more", L" 另外 %d 項"},
-    // ---- WinKlok additions: multi-source calendars, notes vault ----
+    // ---- TrayNest additions: multi-source calendars, notes vault ----
     {L"A link is downloaded once. Use Refresh on that calendar to fetch it again. Export is on each local calendar.", L"連結只會下載一次。使用該行事曆上的「重新整理」可再次取得。每個本機行事曆都有匯出。"},
     {L"Application (client) ID", L"應用程式（用戶端）ID"},
     {L"Backup restored, but notes could not be written", L"備份已還原，但筆記無法寫入"},
@@ -11509,10 +11508,10 @@ static const WkLangEntry kLangZhTW[] = {
     {L"The Outlook sign-in expired. Connect the account again.", L"Outlook 登入已過期。請重新連線帳號。"},
     {L"Username / Apple ID", L"使用者名稱 / Apple ID"},
     {L"Username saved. Type to replace", L"使用者名稱已儲存，輸入以取代"},
-    {L"WinKlok contains no credentials of its own. Yours are stored encrypted for your Windows account and are only sent to the service you connect.", L"WinKlok 本身不包含任何憑證。你的憑證會為你的 Windows 帳戶加密儲存，並且只會傳送給你所連線的服務。"},
+    {L"TrayNest contains no credentials of its own. Yours are stored encrypted for your Windows account and are only sent to the service you connect.", L"TrayNest 本身不包含任何憑證。你的憑證會為你的 Windows 帳戶加密儲存，並且只會傳送給你所連線的服務。"},
     {L"iCalendar (*.ics)\\0*.ics\\0", L"iCalendar (*.ics)"},
-    {L"iCloud: open your Apple Account, sign in, and under Sign-In and Security choose App-Specific Passwords. Generate one for WinKlok. Use https://caldav.icloud.com/ as the server URL.", L"iCloud：開啟 Apple 帳號並登入，在「登入與安全性」中選擇「App 專用密碼」，為 WinKlok 產生一組。伺服器 URL 使用 https://caldav.icloud.com/。"},
-    // ---- WinKlok additions (continued) ----
+    {L"iCloud: open your Apple Account, sign in, and under Sign-In and Security choose App-Specific Passwords. Generate one for TrayNest. Use https://caldav.icloud.com/ as the server URL.", L"iCloud：開啟 Apple 帳號並登入，在「登入與安全性」中選擇「App 專用密碼」，為 TrayNest 產生一組。伺服器 URL 使用 https://caldav.icloud.com/。"},
+    // ---- TrayNest additions (continued) ----
     {L"Choose the notes folder", L"選擇筆記資料夾"},
     {L"Read-only calendar. Colour changes are stored locally.", L"唯讀行事曆。顏色變更僅儲存在本機。"},
     {L"Colour changes are stored locally.", L"顏色變更僅儲存在本機。"},
@@ -12510,7 +12509,7 @@ namespace td
             {
                 savedWall = ToLL(f[1], wall);
                 elapsedRaw = std::max(0LL, wall - savedWall);
-                refWall = std::min(wall, std::max(refWall, savedWall)); // last moment WinKlok is known to have been running
+                refWall = std::min(wall, std::max(refWall, savedWall)); // last moment TrayNest is known to have been running
                 delta = wall - savedWall;
                 if (delta < 0 || delta > 7LL * 24 * 3600 * 1000)
                     delta = 0;
@@ -12960,7 +12959,7 @@ namespace td
         if (dirty)
             SaveL();
         if (lastBeat == 0 || now - lastBeat >= 60000)
-        { // heartbeat: lets the next start tell how long WinKlok was not running
+        { // heartbeat: lets the next start tell how long TrayNest was not running
             lastBeat = now;
             bool armed = false;
             for (auto &t : timers)
@@ -13081,10 +13080,10 @@ namespace tb
     static const wchar_t kMsgClass[] = L"WinklokTaskbarMsgWnd";
 
     // With an auto-hidden taskbar, the bar stays on screen for as long as it is the foreground window. A click on one of
-    // WinKlok's taskbar controls (the preview buttons, the bell, the clock) activates the taskbar like any click on it,
+    // TrayNest's taskbar controls (the preview buttons, the bell, the clock) activates the taskbar like any click on it,
     // and nothing gives the foreground back, so the bar would never slide away again. After such a click, once the pointer
     // has left the bar, the foreground is handed to the window that was in front before (OnTick -> ReleaseTaskbarFocus).
-    static std::atomic<ULONGLONG> g_tbInteractAt{0}; // GetTickCount64() of the last click on a WinKlok taskbar control
+    static std::atomic<ULONGLONG> g_tbInteractAt{0}; // GetTickCount64() of the last click on a TrayNest taskbar control
 
     struct Entry
     {
@@ -14062,7 +14061,7 @@ namespace tb
         }
         return nullptr;
     }
-    static bool IsWinKlokWindow(HWND w)
+    static bool IsTrayNestWindow(HWND w)
     {
         wchar_t cls[64] = {};
         return w && GetClassNameW(w, cls, ARRAYSIZE(cls)) > 0 && wcscmp(cls, L"WinklokUiWindow") == 0;
@@ -14079,8 +14078,8 @@ namespace tb
         }
         HWND fg = GetForegroundWindow();
         HWND root = fg ? GetAncestor(fg, GA_ROOT) : nullptr;
-        if (root && IsWinKlokWindow(root))
-        { // keep the click marker while WinKlok owns focus; it is needed when the panel closes
+        if (root && IsTrayNestWindow(root))
+        { // keep the click marker while TrayNest owns focus; it is needed when the panel closes
             outsideSince = 0;
             return;
         }
@@ -14177,7 +14176,7 @@ namespace tb
                     continue;
                 }
                 // Hide the Windows notification control independently of whether the
-                // WinKlok clock/preview overlay has finished injecting successfully.
+                // TrayNest clock/preview overlay has finished injecting successfully.
                 ApplyBell(*en);
                 if (!en->injected)
                 {
@@ -14500,7 +14499,7 @@ namespace tb
                 OAT_Hook,
             },
             {
-                // Optional: lets WinKlok adopt a clock that already exists when the mod is enabled.
+                // Optional: lets TrayNest adopt a clock that already exists when the mod is enabled.
                 // If this build has no such symbol, existing clocks are picked up after an Explorer restart.
                 {LR"(public: virtual int __cdecl winrt::impl::produce<struct winrt::SystemTray::implementation::BadgeIconContent,struct winrt::SystemTray::IBadgeIconContent>::get_ViewModel(void * *))"},
                 &g_origGVM,
@@ -19784,7 +19783,7 @@ namespace cal
         { FoldLine(o, s); };
         L("BEGIN:VCALENDAR");
         L("VERSION:2.0");
-        L("PRODID:-//Shifting Whistler//WinKlok//EN");
+        L("PRODID:-//Shifting Whistler//TrayNest//EN");
         L("CALSCALE:GREGORIAN");
         if (!calName.empty())
             L("X-WR-CALNAME:" + EscText(ToUtf8(calName)));
@@ -19802,7 +19801,7 @@ namespace cal
             L("DTSTAMP:" + IcsDateTime(nowMs, true));
             const bool zoned = !e.allDay && !e.rrule.empty() && LooksIana(e.tz);
             // A repeating (or changed-occurrence) event in the PC's own zone is written as floating local time: an external calendar
-            // then keeps it at the same wall-clock time across daylight-saving changes, as WinKlok does, instead of at a fixed UTC hour.
+            // then keeps it at the same wall-clock time across daylight-saving changes, as TrayNest does, instead of at a fixed UTC hour.
             const bool floating = !e.allDay && e.tz == L"*" && (!e.rrule.empty() || !e.rid.empty());
             const auto Tm = [&](long long x)
             { return floating ? IcsDateTime(UtcToWall(L"*", x), false) : IcsDateTime(x, true); };
@@ -20961,7 +20960,7 @@ namespace cal
     }
 
     // ---- store: calendars + events of one mode, persistence, local rules, import merge -----------------------------
-    static const wchar_t *const kDefaultName = L"WinKlok (default)";
+    static const wchar_t *const kDefaultName = L"TrayNest (default)";
     // Google's eleven event colours (colorId 1..11) in the order of kPalette[0..10] -> colorId
     const int kGoogleColorId[11] = {11, 4, 6, 5, 2, 10, 7, 9, 1, 3, 8};
 
@@ -20985,7 +20984,7 @@ namespace cal
         if (!l || l->imported)
             st.lastCal = kDefaultId;
     }
-    // Where a new event goes: the last-used regular calendar, else WinKlok (default). Never an imported one.
+    // Where a new event goes: the last-used regular calendar, else TrayNest (default). Never an imported one.
     std::wstring DefaultDestination(const Store &st)
     {
         const Calendar *c = st.FindCal(st.lastCal);
@@ -21696,7 +21695,7 @@ namespace cal
         if (protect)
         {
             auto f = (F1)GetProcAddress(lib, "CryptProtectData");
-            ok = f && f(&in, L"WinKlok", &entropy, nullptr, nullptr, 1 /*UI forbidden*/, &out);
+            ok = f && f(&in, L"TrayNest", &entropy, nullptr, nullptr, 1 /*UI forbidden*/, &out);
         }
         else
         {
@@ -21802,9 +21801,9 @@ namespace cal
         }
         const std::wstring objName = std::wstring(path, uc.dwUrlPathLength) + std::wstring(extra, uc.dwExtraInfoLength);
         // 4 = WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY: follows the system's automatic proxy settings (WPAD / PAC script)
-        HINTERNET ses = Reg(WinHttpOpen(L"WinKlok/" WK_VERSION, 4, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0));
+        HINTERNET ses = Reg(WinHttpOpen(L"TrayNest/" WK_VERSION, 4, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0));
         if (!ses) // an older system: the proxy configured for WinHTTP
-            ses = Reg(WinHttpOpen(L"WinKlok/" WK_VERSION, WINHTTP_ACCESS_TYPE_DEFAULT_PROXY, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0));
+            ses = Reg(WinHttpOpen(L"TrayNest/" WK_VERSION, WINHTTP_ACCESS_TYPE_DEFAULT_PROXY, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0));
         if (!ses)
         {
             r.err = "network unavailable";
@@ -23351,7 +23350,7 @@ namespace cal
         const HttpResp r = Http(L"POST", L"https://oauth2.googleapis.com/token", body, L"Content-Type: application/x-www-form-urlencoded\r\n", 1 << 20);
         if (r.status == 0)
         {
-            err = i18n::Tr(L"Offline: could not reach Google. WinKlok will retry.");
+            err = i18n::Tr(L"Offline: could not reach Google. TrayNest will retry.");
             return false;
         }
         Json j;
@@ -23784,7 +23783,7 @@ namespace cal
         GoogleWake();
     }
 
-    // ---- edits made in WinKlok while Google mode is active -----------------------------------------------------------------------
+    // ---- edits made in TrayNest while Google mode is active -----------------------------------------------------------------------
     std::wstring GoogleSaveEvent(Event &ev, bool isNew)
     {
         std::lock_guard<std::recursive_mutex> l(g_mu);
@@ -24025,8 +24024,8 @@ namespace cal
                     break;
                 req.append(buf, (size_t)n);
             }
-            const std::string html = "<html><body style=\"font-family:Segoe UI,sans-serif;text-align:center;margin-top:15vh\"><h2>WinKlok</h2><p>" +
-                                     ToUtf8(i18n::Tr(L"You can close this tab and return to WinKlok.")) + "</p></body></html>";
+            const std::string html = "<html><body style=\"font-family:Segoe UI,sans-serif;text-align:center;margin-top:15vh\"><h2>TrayNest</h2><p>" +
+                                     ToUtf8(i18n::Tr(L"You can close this tab and return to TrayNest.")) + "</p></body></html>";
             const size_t sp1 = req.find(' '), sp2 = req.find(' ', sp1 + 1);
             if (req.compare(0, 4, "GET ") == 0 && sp2 != std::string::npos)
             {
@@ -26307,7 +26306,7 @@ namespace
                     break;
                 req.append(buf, (size_t)n);
             }
-            const std::string html = "<html><body style=\"font-family:Segoe UI,sans-serif;text-align:center;margin-top:15vh\"><h2>WinKlok</h2><p>You can close this tab and return to WinKlok.</p></body></html>";
+            const std::string html = "<html><body style=\"font-family:Segoe UI,sans-serif;text-align:center;margin-top:15vh\"><h2>TrayNest</h2><p>You can close this tab and return to TrayNest.</p></body></html>";
             const size_t sp1 = req.find(' '), sp2 = req.find(' ', sp1 + 1);
             if (req.compare(0, 4, "GET ") == 0 && sp2 != std::string::npos)
             {
@@ -28315,7 +28314,7 @@ namespace ui
             g_busy.store(false);
         }
 
-        // ---- notifications dismissed in WinKlok ("id@seconds" keys) ----------------------------------------------------
+        // ---- notifications dismissed in TrayNest ("id@seconds" keys) ----------------------------------------------------
         static std::vector<std::wstring> g_hidden;
         static std::wstring KeyOf(const Item &it) { return std::to_wstring(it.id) + L"@" + std::to_wstring(it.arrival / 1000); }
         bool IsHidden(const Item &it) { return std::find(g_hidden.begin(), g_hidden.end(), KeyOf(it)) != g_hidden.end(); }
@@ -28647,7 +28646,7 @@ namespace ui
         a->ev = e;
         if (!e.isAlarm)
             a->height = 124.f + 42.f; // room for the +1 / +5 minute row
-        HWND h = CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_LAYERED, kUiClass, L"WinKlok alert",
+        HWND h = CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_LAYERED, kUiClass, L"TrayNest alert",
                                  WS_POPUP, 0, 0, 100, 100, nullptr, nullptr, ModInst(), a);
         if (!h)
         {
@@ -28675,7 +28674,7 @@ namespace ui
         a->items = missed;
         const int shown = (int)std::min<size_t>(missed.size(), 5);
         a->height = 66.f + 52.f * shown + (missed.size() > 5 ? 22.f : 0.f) + 52.f;
-        HWND h = CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_LAYERED, kUiClass, L"WinKlok missed", WS_POPUP, 0, 0,
+        HWND h = CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_LAYERED, kUiClass, L"TrayNest missed", WS_POPUP, 0, 0,
                                  100, 100, nullptr, nullptr, ModInst(), a);
         if (!h)
         {
@@ -28780,7 +28779,7 @@ namespace ui
             g_notif->Hide();
     }
 
-    // The taskbar bell. Separate-panel mode: the notification panel replaces the WinKlok panel. Stacked mode: the WinKlok
+    // The taskbar bell. Separate-panel mode: the notification panel replaces the TrayNest panel. Stacked mode: the TrayNest
     // panel opens (if it is not open yet) with the notification panel above it, as in the native flyout.
     void ToggleNotifications()
     {

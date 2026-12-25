@@ -1,11 +1,11 @@
 // ==WindhawkMod==
 // @id              winklok-multilingual
-// @name            WinKlok Multilingual
-// @description     Unofficial WinKlok fork with English, Simplified Chinese and Traditional Chinese UI, multi-source calendars (Local/Google/CalDAV/Outlook) and local Markdown notes. Based on WinKlok by Shifting Whistler.
+// @name            TrayNest
+// @description     Multilingual fork of WinKlok for Windows 11 with English, Simplified Chinese and Traditional Chinese UI, multi-source calendars (Local/Google/CalDAV/Outlook), tasks, local Markdown notes, stopwatch, timer, alarms and a notification panel. Based on WinKlok by Shifting Whistler.
 // @version         1.4.0
 // @author          XuZhunzhi
 // @github          https://github.com/xuzhunzhi
-// @homepage        https://github.com/xuzhunzhi/WinKlok
+// @homepage        https://github.com/xuzhunzhi/TrayNest
 // @license         GPL-3.0-or-later
 // @include         explorer.exe
 // @architecture    x86-64
@@ -14,18 +14,17 @@
 
 // ==WindhawkModReadme==
 /*
-# WinKlok Multilingual
+# TrayNest
 
-> **Unofficial fork / 非官方分支**
-> Based on [WinKlok](https://github.com/shifting-whistler/WinKlok) by Shifting Whistler.
-> This fork adds UI localization (English, 简体中文, 繁體中文) and external `.wklang` language packs,
+> **TrayNest — an unofficial multilingual fork of [WinKlok](https://github.com/shifting-whistler/WinKlok) by Shifting Whistler.**
+> It adds UI localization (English, 简体中文, 繁體中文) and external `.wklang` language packs,
 > multi-source calendars (Local / Google / CalDAV / Outlook) and local Markdown notes.
-> Do not enable it together with the official WinKlok mod; both replace the same taskbar clock.
+> Do not enable TrayNest together with the official WinKlok mod; both replace the same taskbar clock.
 > 请勿与官方 WinKlok 同时启用；两者都会接管任务栏时钟。
 > Upstream localization PR: https://github.com/shifting-whistler/WinKlok/pull/10 — closed without merging; the WinKlok author recommended keeping this as a fork.
 
 **A multifunctional notification center replacement mod for Windows 11.**
-WinKlok replaces the stock date/time flyout with a fast, native, Fluent-styled panel that
+TrayNest replaces the stock date/time flyout with a fast, native, Fluent-styled panel that
 combines a **Calendar, Stopwatch, Timer, Alarm, Tasks, Notes** and **Settings** in one place, plus its own **notification panel**, and puts
 live stopwatch and timer previews right next to the taskbar clock.
 
@@ -43,7 +42,7 @@ live stopwatch and timer previews right next to the taskbar clock.
 | **Everything in one panel** | Calendar, Stopwatch, Timer, Alarm, Notes and Settings, one click away from the clock. |
 | **Live taskbar previews** | A running stopwatch or timer is shown beside the clock with pause/play and reset buttons. |
 | **Smooth scrolling** | Mouse wheel, precision touchpad (tracked from raw two-finger movement with kinetic momentum), touch and pen share smooth scrolling. |
-| **Private by design** | No telemetry and no accounts. In Local mode WinKlok makes no background network requests. Network access happens only when you import an iCalendar (https) link, or connect a cloud calendar account (Google, CalDAV, Outlook) with your own credentials. Calendar data stays on your PC, in the mod's own storage folder (removed together with the mod; export to .ics to keep a copy). |
+| **Private by design** | No telemetry and no accounts. In Local mode TrayNest makes no background network requests. Network access happens only when you import an iCalendar (https) link, or connect a cloud calendar account (Google, CalDAV, Outlook) with your own credentials. Calendar data stays on your PC, in the mod's own storage folder (removed together with the mod; export to .ics to keep a copy). |
 
 ---
 
@@ -62,7 +61,7 @@ live stopwatch and timer previews right next to the taskbar clock.
 * Month, year and decade views, with smooth vertical month scrolling like the Windows calendar.
 * Today and the selected date are marked with your accent colour.
 * **Events**: a thin ring of coloured segments around every date that has events, a hover card (up to five events, then "+N more"), and a double-click editor with all-day, start/end, title, description, location, colour and **Repeat** (in Local mode: none, daily, weekly, monthly or yearly, kept at the same wall-clock time across daylight saving). When you edit a repeating event, choose **This event** (only that occurrence, which can get a repetition of its own) or **All events** (the whole series; set Repeat to None to stop repeating) at the top of the editor. Each local calendar (Settings > Calendar settings) can make new events repeat yearly by default, handy for birthdays and anniversaries.
-* **Local mode**: any number of local calendars (with a protected *WinKlok (default)* calendar), import of Google Takeout ZIPs, `.ics` files and iCalendar links (duplicate-safe, edits are kept), and `.ics` export.
+* **Local mode**: any number of local calendars (with a protected *TrayNest (default)* calendar), import of Google Takeout ZIPs, `.ics` files and iCalendar links (duplicate-safe, edits are kept), and `.ics` export.
 * **Google Calendar** (Settings > Calendar settings): two-way sync with your own Google Cloud OAuth Desktop client. Calendars you own can be deleted (the primary one can be emptied) from the same page; this needs the full `calendar` scope, see the Help section there.
 * **CalDAV**: iCloud (with an app-specific password), Nextcloud/ownCloud, Fastmail, mailbox.org, Posteo, Yandex, Zoho, Synology, Radicale, Baïkal, SOGo, Zimbra and other CalDAV servers. Enter the server URL, username and password; calendars and events sync both ways. Any number of CalDAV accounts can be added (different servers and usernames), each managed with its own Disconnect and Sync entries.
 * **Outlook Calendar** (Microsoft Graph): two-way sync with your own Microsoft Entra public-client app.
@@ -90,9 +89,9 @@ live stopwatch and timer previews right next to the taskbar clock.
 * View: All / Active / Done. Finished tasks sink under a dimmed *Completed tasks* heading with its own Delete button.
 
 ### Notification panel
-* The taskbar bell opens WinKlok's own notification panel instead of the Windows one: notifications grouped by app, relative times, dismiss one, dismiss a whole app, clear all, click to open the app.
-* The icon can be left or right of the date and time, and can be always on, off, or shown only while there are notifications. It shows the number of waiting notifications. A **Do not disturb** button (a bell with a strike through it) next to the settings gear switches Windows' own Do not disturb on and off, in the same *Priority only* mode as Windows: apps on your Windows priority list can still notify you, every other app is silenced. Your priority list is never changed, and the button follows what Windows is really applying (including automatic rules and focus sessions). **Important:** this button changes the real Windows *Do not disturb* setting, not a WinKlok-only state. WinKlok does not undo it: if Do not disturb is on when you disable, update or uninstall the mod, it stays on until you switch it off in Windows (*Settings > System > Notifications*) or with this button. This is intentional, so updating the mod never silently turns off a Do not disturb that you asked for. Notifications slide out when dismissed and the panel scrolls with the same momentum as the main panel.
-* In Settings > Notification settings choose **Separate panel** (the bell opens it on its own) or **Above WinKlok**: then the clock opens the WinKlok panel with the notifications stacked above it, sliding in from the right like the native flyout. A chevron in the tab bar folds the WinKlok panel into a slim strip so the notifications extend, and back (remembered).
+* The taskbar bell opens TrayNest's own notification panel instead of the Windows one: notifications grouped by app, relative times, dismiss one, dismiss a whole app, clear all, click to open the app.
+* The icon can be left or right of the date and time, and can be always on, off, or shown only while there are notifications. It shows the number of waiting notifications. A **Do not disturb** button (a bell with a strike through it) next to the settings gear switches Windows' own Do not disturb on and off, in the same *Priority only* mode as Windows: apps on your Windows priority list can still notify you, every other app is silenced. Your priority list is never changed, and the button follows what Windows is really applying (including automatic rules and focus sessions). **Important:** this button changes the real Windows *Do not disturb* setting, not a TrayNest-only state. TrayNest does not undo it: if Do not disturb is on when you disable, update or uninstall the mod, it stays on until you switch it off in Windows (*Settings > System > Notifications*) or with this button. This is intentional, so updating the mod never silently turns off a Do not disturb that you asked for. Notifications slide out when dismissed and the panel scrolls with the same momentum as the main panel.
+* In Settings > Notification settings choose **Separate panel** (the bell opens it on its own) or **Above TrayNest**: then the clock opens the TrayNest panel with the notifications stacked above it, sliding in from the right like the native flyout. A chevron in the tab bar folds the TrayNest panel into a slim strip so the notifications extend, and back (remembered).
 * Notifications are read locally from the Windows notification database (read-only copy, nothing leaves your PC). If Windows ever blocks that, the panel says so and offers the native one.
 
 ### Notes
@@ -120,22 +119,22 @@ tone for both timers and alarms.
 
 ## Getting started
 1. Install and enable the mod in Windhawk.
-2. WinKlok takes over the taskbar clock within a second or so. If the clock does not change, restart
+2. TrayNest takes over the taskbar clock within a second or so. If the clock does not change, restart
    Windows Explorer from Task Manager.
 3. Have fun...
 
 ## Tips
 * Scroll over the tab bar to reveal more tabs, or click a tab to slide it to the centre.
 * Right-click a timer preset to reveal its remove button.
-* WinKlok always hides the Windows notification bell while it runs. Its own notification icon is optional: turn it off in Settings and, with *Above WinKlok*, the clock still opens the notifications together with the panel.
+* TrayNest always hides the Windows notification bell while it runs. Its own notification icon is optional: turn it off in Settings and, with *Above TrayNest*, the clock still opens the notifications together with the panel.
 
 ## Compatibility
 * Windows 11 with the XAML taskbar, 64-bit only.
 * Do not combine with other mods that rebuild the taskbar clock area (for example *Taskbar Clock
   Customization*) until you have verified they coexist.
 * The panel always rests next to the taskbar (above a bottom taskbar, below a top one), even when it is set to auto-hide (it keeps clear of the area the taskbar occupies when shown).
-* WinKlok does not change the taskbar height. Use the *Taskbar height and icon size* mod for that.
-* To turn WinKlok off, disable the mod in Windhawk: the taskbar clock goes back to Windows immediately.
+* TrayNest does not change the taskbar height. Use the *Taskbar height and icon size* mod for that.
+* To turn TrayNest off, disable the mod in Windhawk: the taskbar clock goes back to Windows immediately.
 * If something misbehaves, enable logging for this mod in Windhawk and check the log.
 
 ## Languages
@@ -181,9 +180,9 @@ Made by **Shifting Whistler**. This unofficial multilingual fork is maintained b
 
 * GitHub: https://github.com/shifting-whistler
 * WinKlok Repo: https://github.com/shifting-whistler/WinKlok
-* Fork Repo: https://github.com/xuzhunzhi/WinKlok
+* TrayNest Repo: https://github.com/xuzhunzhi/TrayNest
 
-WinKlok is free and open source software released under the **GNU General Public License v3.0**
+TrayNest is free and open source software released under the **GNU General Public License v3.0**
 (or any later version). You are free to use, study, share and improve it under the terms of that licence.
 */
 // ==/WindhawkModReadme==

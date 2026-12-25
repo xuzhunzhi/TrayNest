@@ -171,7 +171,7 @@ namespace ui
     // Calendar month grid: a narrow week-number column, then seven equal day cells, inside the 16 px side margins.
     inline constexpr float kCalWeekX = 16.f, kCalWeekW = 32.f, kCalGridX = 48.f, kCalCell = 44.f;
     inline constexpr float kPanelH = 488.f;                                                             // calendar: the page fills it (see CalLay), with or without the seconds clock
-    inline constexpr float kTabH = 46.f, kCollapsedH = 46.f;                                            // kCollapsedH: the slim strip the WinKlok panel folds into beside the notifications
+    inline constexpr float kTabH = 46.f, kCollapsedH = 46.f;                                            // kCollapsedH: the slim strip the TrayNest panel folds into beside the notifications
     inline constexpr float kTodoDropH = 46.f, kTodoRow = 40.f, kTodoPitch = 44.f, kTodoSectionH = 34.f; // tasks geometry
     inline constexpr float kLapRegionTop = 258.f, kLapTop = 292.f, kLapRow = 36.f;
     enum TabId

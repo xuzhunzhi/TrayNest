@@ -490,7 +490,7 @@ namespace td
             {
                 savedWall = ToLL(f[1], wall);
                 elapsedRaw = std::max(0LL, wall - savedWall);
-                refWall = std::min(wall, std::max(refWall, savedWall)); // last moment WinKlok is known to have been running
+                refWall = std::min(wall, std::max(refWall, savedWall)); // last moment TrayNest is known to have been running
                 delta = wall - savedWall;
                 if (delta < 0 || delta > 7LL * 24 * 3600 * 1000)
                     delta = 0;
@@ -940,7 +940,7 @@ namespace td
         if (dirty)
             SaveL();
         if (lastBeat == 0 || now - lastBeat >= 60000)
-        { // heartbeat: lets the next start tell how long WinKlok was not running
+        { // heartbeat: lets the next start tell how long TrayNest was not running
             lastBeat = now;
             bool armed = false;
             for (auto &t : timers)

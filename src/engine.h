@@ -29,7 +29,7 @@ namespace td
         std::atomic<int> timerSound{kTimerSound};        // default sound when a timer ends
         std::atomic<int> alarmSound{kDefaultAlarmSound}; // default sound for new alarms (follows the last saved alarm)
         std::atomic<int> alarmSnooze{10};                // default snooze (minutes) for new alarms (follows the last saved alarm)
-        std::atomic<int> notifMode{0};                   // 0 = own notification panel, 1 = opens above the WinKlok panel
+        std::atomic<int> notifMode{0};                   // 0 = own notification panel, 1 = opens above the TrayNest panel
         std::atomic<int> tabMask{kAllTabsMask};          // bit per tab id: shown in the tab bar (Settings is always shown)
         bool sys24 = false;
 
@@ -113,7 +113,7 @@ namespace td
         std::wstring name; // a timer's own name (empty when it had none), for the +1 / +5 minute buttons of its popup
     };
 
-    // An alarm or timer that came due while the device (or WinKlok) was off or asleep.
+    // An alarm or timer that came due while the device (or TrayNest) was off or asleep.
     struct MissedItem
     {
         bool isAlarm = false;

@@ -87,7 +87,7 @@ namespace ui
             g_notif->Hide();
     }
 
-    // The taskbar bell. Separate-panel mode: the notification panel replaces the WinKlok panel. Stacked mode: the WinKlok
+    // The taskbar bell. Separate-panel mode: the notification panel replaces the TrayNest panel. Stacked mode: the TrayNest
     // panel opens (if it is not open yet) with the notification panel above it, as in the native flyout.
     void ToggleNotifications()
     {

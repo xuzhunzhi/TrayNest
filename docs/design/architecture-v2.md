@@ -1,4 +1,4 @@
-# WinKlok v2 总纲：标准协议同步内核 + Windows 通知中心前端
+# TrayNest v2 总纲：标准协议同步内核 + Windows 通知中心前端
 
 > **远期愿景，不按本文件排期执行。** 本文记录的是方向性构想（可移植内核、统一 outbox、协议套件同步、通知中心 Toast 桥等），步子过大，暂不按里程碑推进；当前只做小切片，参见 [milestones.md](milestones.md) 顶部说明。实现以当前代码与批准的小切片为准。
 
@@ -6,7 +6,7 @@
 
 ## 1. 目标与已定决策
 
-**目标定位**：WinKlok 从“本地工具 + 各自为政的云日历插件”演进为 **集成在 Windows 任务栏/通知中心的跨平台服务集成前端**：日历、笔记、任务共享同一套可移植同步内核；通知中心桥既能读取/控制 Windows 现有通知，也能主动把日程/任务/同步状态发成系统 Toast。
+**目标定位**：TrayNest 从“本地工具 + 各自为政的云日历插件”演进为 **集成在 Windows 任务栏/通知中心的跨平台服务集成前端**：日历、笔记、任务共享同一套可移植同步内核；通知中心桥既能读取/控制 Windows 现有通知，也能主动把日程/任务/同步状态发成系统 Toast。
 
 用户确认的四项决策：
 
@@ -80,7 +80,7 @@
   - 日历存储文件（`local.dat` / `google.dat` / `caldav.dat` / `outlook.dat`）在迁移期内格式不变，由 legacy 适配器包装。
 - **Note**（笔记，视图模型；正文以本地 Markdown 文件为准）
   - 本地笔记文件夹（Vault）下的每个 `.md` 文件就是一篇笔记：`path`（相对 vault 路径，统一 `/` 分隔，作为身份/`id`）、`title`（文件名去掉 `.md`）、`body`（文件内容，UTF-8）、`modified`（文件 mtime）、`size`。
-  - **不保存第二份正文**到 Windhawk 键值或 `notes.dat`；WinKlok 的保存直接原子写回 `.md` 文件。
+  - **不保存第二份正文**到 Windhawk 键值或 `notes.dat`；TrayNest 的保存直接原子写回 `.md` 文件。
   - 允许 vault 下子目录；递归扫描 `.md`，忽略以 `.` 开头的目录/文件与常见编辑器临时文件；非 `.md` 文件不读、不改、不删。
   - `provider/acct` 仅表示该 vault 是否绑定 WebDAV 账号；双向同步的基线（远端 etag、本地内容 hash、上次同步时间）单独记录在 `notes_sync.dat`（见第 6 节）。
   - 现有 `Note { id, title, body, modified }` 在 M2 中改为从文件系统构建的视图；旧 `note<id>` 数据迁移为 `.md` 文件（`created` 可用文件 mtime/迁移时间近似，不单独强求）。
@@ -216,7 +216,7 @@ public:
 
 ## 6. 笔记域：本地 Markdown 文件 + WebDAV 双向同步（D3）
 
-**已确认原则**：笔记就是 Markdown 文档，本地编辑器（Obsidian、VS Code、Typora 等）可以直接读写；WinKlok 不以专有格式另存正文。
+**已确认原则**：笔记就是 Markdown 文档，本地编辑器（Obsidian、VS Code、Typora 等）可以直接读写；TrayNest 不以专有格式另存正文。
 
 ### 6.1 本地 Vault（Markdown 文件夹）
 
@@ -230,7 +230,7 @@ public:
   - 不跟随符号链接/junction，避免目录环与同步到 vault 外。
   - 文本按 UTF-8 处理；读取时发现非 UTF-8/无法解码的文件只展示提示、不写回、不覆盖；写回保持 UTF-8、默认 LF（检测到原文件为 CRLF 时可按原风格写回）。文件开头的 YAML front-matter 原样保留为正文的一部分，不解析为独立字段。
   - 建议单文件上限 2 MiB：超限文件可查看但跳过自动保存/同步并在状态中说明，不静默截断。
-- WinKlok 内操作：
+- TrayNest 内操作：
   - 保存（沿用 600ms 防抖 + 离开编辑器/关闭面板 Flush）：把正文原子写回对应 `.md`（同目录临时文件 + 替换；目标被编辑器短暂占用/锁定则退避重试，仍失败时保留编辑内容并在界面提示，不丢编辑）。
   - 新建笔记：在 vault 根目录创建 `Untitled.md`（重名追加 ` (2)`…）；修改标题 = 重命名文件（清理非法字符 `\ / : * ? " < > |` 与控制字符，检查 Windows 保留名/首尾空格与点）；删除 = 删除 `.md` 文件（沿用两步确认）。
   - 外部修改感知：面板打开/定时器轻量扫描 vault（文件列表 + mtime + size，必要时对当前笔记比对内容 hash），发现外部编辑器新增/修改/删除后刷新列表、预览与当前笔记。若当前编辑器有未保存修改又检测到外部改动：不静默覆盖，保留双方（可把一方写成 `标题 (conflict YYYY-MM-DD HHMM).md`）并在界面提示。
@@ -245,7 +245,7 @@ public:
 - 认证：HTTP Basic（应用专用密码），仅允许 `https://`；密码用 DPAPI 密封保存到 `webdav_auth.dat`（`WKWEBDAV 1`）。Digest 认证、自签证书 v1 不支持（记入限制，遇到再补）。
 - 账号字段：`id = baseUrl|username`（规范化 baseUrl 去掉末尾 `/`）、`baseUrl`、`username`、密封密码、`connected`、`lastSync`、`lastError`。
 - 绑定关系：
-  - 每个 WebDAV 账号配置一个**本地文件夹** `localRoot`（可以是用户已有的本地 vault，如 Obsidian 文件夹）与一个**远端目录** `notesRoot`（默认 `/WinKlok/Notes`，可指向已有远端文件夹）；本地文件夹 ↔ 远端目录双向同步。
+  - 每个 WebDAV 账号配置一个**本地文件夹** `localRoot`（可以是用户已有的本地 vault，如 Obsidian 文件夹）与一个**远端目录** `notesRoot`（默认 `/TrayNest/Notes`，可指向已有远端文件夹）；本地文件夹 ↔ 远端目录双向同步。
   - 一个本地文件夹同一时间只绑定一个 WebDAV 账号；纯本地笔记不需要账号。未绑定账号的本地 vault 照常读写。
   - 远端目录不存在时在首次同步用 `MKCOL` 创建（逐级创建缺失的父目录）。
   - Disconnect 只解除绑定、清除凭证/同步基线与该账号配置，**不删除本地 `.md` 文件**，也不删除远端文件（UI 说明）。
@@ -283,7 +283,7 @@ public:
 
 - `Settings` 中新增/扩展账号与同步区域（建议把 `Calendar settings` 演进为 `Accounts & sync` 或并列增加 `Notes & sync` 卡片；实施时确定布局）：
   - **Notes folder**：显示当前 vault 路径（默认 `Documents\WinKlok Notes`），Change folder / Open folder；说明本地编辑器可直接打开编辑。
-  - **WebDAV** 卡片：Server URL（可复用 `E_CS_URL` 或新增槽位）、Username、Password（应用专用密码）、Remote folder（默认 `/WinKlok/Notes`）、Local folder（默认当前 vault 或账号子目录，可选已有文件夹）、Save credentials / Connect；账号列表逐项显示 `user · host`、绑定本地路径与同步状态，Disconnect、Sync now；状态消息按账号隔离。
+  - **WebDAV** 卡片：Server URL（可复用 `E_CS_URL` 或新增槽位）、Username、Password（应用专用密码）、Remote folder（默认 `/TrayNest/Notes`）、Local folder（默认当前 vault 或账号子目录，可选已有文件夹）、Save credentials / Connect；账号列表逐项显示 `user · host`、绑定本地路径与同步状态，Disconnect、Sync now；状态消息按账号隔离。
   - 笔记列表每项/头部显示来源标签（Local / WebDAV · 账号）；导出 `.md`、复制正文、Markdown+LaTeX 预览、搜索、缩放保持现有行为，另可提供“打开所在文件夹”。
   - 帮助文字说明支持的文件型 WebDAV 服务器与“仅支持 CalDAV 的服务器不能同步笔记”。
 
@@ -310,7 +310,7 @@ public:
 | 本地元数据 | `X-WINKLOK-*` 可选 | 非必需；映射主要靠本地记录 + UID |
 
 - VTODO 资源使用独立 VCALENDAR（`PRODID`/`VERSION:2.0` + 单个 VTODO）；不支持/不写 `RRULE`/`VALARM`/`PRIORITY`/`CATEGORIES`（保留为后续）。
-- 警告：因为整资源 `PUT`，远端由其他客户端写入的不支持属性会在 WinKlok 编辑后被丢弃（与现有日历 CalDAV 行为一致）；后续可做“读回合并未知属性”。
+- 警告：因为整资源 `PUT`，远端由其他客户端写入的不支持属性会在 TrayNest 编辑后被丢弃（与现有日历 CalDAV 行为一致）；后续可做“读回合并未知属性”。
 
 ### 7.3 同步算法
 
@@ -345,7 +345,7 @@ public:
 ### 8.2 主动 Toast 发送
 
 - Windows 实现：通过 WinRT `Windows.UI.Notifications.ToastNotificationManager` + `ToastNotification`（XML：标题/正文/可选参数）发送系统 Toast，消息进入 Windows 通知中心（Action Center）。
-- 应用身份（AUMID）：非打包 Win32 应用发 Toast 需要一个携带 `System.AppUserModel.ID` 的当前用户开始菜单快捷方式（如 `%APPDATA%\Microsoft\Windows\Start Menu\Programs\WinKlok.lnk`）。由 Windows 适配层负责注册/检查；AUMID 形如 `WinKlok.Windhawk`。
+- 应用身份（AUMID）：非打包 Win32 应用发 Toast 需要一个携带 `System.AppUserModel.ID` 的当前用户开始菜单快捷方式（如 `%APPDATA%\Microsoft\Windows\Start Menu\Programs\TrayNest.lnk`）。由 Windows 适配层负责注册/检查；AUMID 形如 `TrayNest.Windhawk`。
 - 点击激活：
   - M6 先做“可显示 + 进通知中心”的最小闭环（无激活或仅带 `launch` 参数）；
   - 点击回落到面板/对应事件需要 COM `INotificationActivationCallback` 激活器或协议处理器（通常需要一个独立小 exe）。按 D2 暂不拆独立进程，所以点击激活列为 spike：验证可行再决定是否加轻量伴侣 exe/协议 stub；不阻塞提醒显示。
@@ -365,8 +365,8 @@ public:
 
 ### 8.4 与通知列表的关系
 
-- 主动 Toast 进入 Windows 通知中心后，可通过现有 `wpndatabase.db` 读取回显在 WinKlok 通知面板（取决于系统数据库是否收录该 AUMID 的 toast）；这属于自然结果，不作为强依赖。
-- WinKlok 自身提醒状态（pending/fired）与 `wpn` 读取的 Windows 通知是两套数据：`Reminder` 负责“发不发”，`wpn` 负责“读系统通知”，互不覆盖。
+- 主动 Toast 进入 Windows 通知中心后，可通过现有 `wpndatabase.db` 读取回显在 TrayNest 通知面板（取决于系统数据库是否收录该 AUMID 的 toast）；这属于自然结果，不作为强依赖。
+- TrayNest 自身提醒状态（pending/fired）与 `wpn` 读取的 Windows 通知是两套数据：`Reminder` 负责“发不发”，`wpn` 负责“读系统通知”，互不覆盖。
 
 ## 9. 线程、生命周期与兼容约束
 

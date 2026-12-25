@@ -2,7 +2,7 @@
 
 ## 项目是什么
 
-WinKlok 是 Windows 11 上的 Windhawk C++ 模组，注入 `explorer.exe`（x64）。它接管任务栏的日期/时间/通知区域，用纯 Win32 + Direct2D/DirectWrite 自绘一个包含日历、秒表、计时器、闹钟、笔记、任务、设置和通知面板的弹出界面。没有任何外部资源或浏览器引擎；铃声在运行时合成。
+TrayNest 是 Windows 11 上的 Windhawk C++ 模组，注入 `explorer.exe`（x64）。它接管任务栏的日期/时间/通知区域，用纯 Win32 + Direct2D/DirectWrite 自绘一个包含日历、秒表、计时器、闹钟、笔记、任务、设置和通知面板的弹出界面。没有任何外部资源或浏览器引擎；铃声在运行时合成。
 
 Windhawk 发布要求单个 `.wh.cpp` 文件，因此仓库结构是：
 
@@ -49,7 +49,7 @@ Windhawk 发布要求单个 `.wh.cpp` 文件，因此仓库结构是：
 
 - 任务栏线程调用系统托盘的 `DateTimeIconContent::OnApplyTemplate` 时，`tb::OAT_Hook` 被触发并 `AdoptClock()`。
 - 钩子优先在 `SystemTray.dll`、`Taskbar.View.dll`、`ExplorerExtensions.dll` 中查找符号；若任务栏模块尚未加载，则先挂 `LoadLibraryExW` 等待。
-- `tb::Inject()` 向时钟 XAML 树注入 WinKlok 自己的秒表/计时器预览和通知铃铛，隐藏 Windows 原生铃铛，并用 `HookButton` / `HookRegion` 拦截点击：
+- `tb::Inject()` 向时钟 XAML 树注入 TrayNest 自己的秒表/计时器预览和通知铃铛，隐藏 Windows 原生铃铛，并用 `HookButton` / `HookRegion` 拦截点击：
   - 点击时钟 → `ui::RequestTogglePanel(noActivate)`
   - 点击铃铛 → `ui::RequestToggleNotifications()`
 - 每个任务栏 UI 线程有自己的消息窗口；`tb::OnTick()` 按需轮询 `td::g_eng.Preview()` 并调整定时器间隔（100/250/1000 ms）。窗口类与清理都走该任务栏线程，避免跨线程操作 XAML。
@@ -79,9 +79,9 @@ Windhawk 发布要求单个 `.wh.cpp` 文件，因此仓库结构是：
 
 - 通知来自当前用户的 `%LOCALAPPDATA%\Microsoft\Windows\Notifications\wpndatabase.db`。
 - `wpn` 在后台线程把该数据库复制到模组私有临时目录（模组存储/SID 下），用系统的 `winsqlite3.dll` 只读查询并解析 toast XML，完成后 `PostMessage(WM_NOTIF_READ)` 回 UI 线程。
-- WinKlok 里的“已忽略”记在 Windhawk 存储键 `nfHidden`；不会写回 Windows 原生通知中心。
+- TrayNest 里的“已忽略”记在 Windhawk 存储键 `nfHidden`；不会写回 Windows 原生通知中心。
 - `dnd` 通过未公开的 QuietHours COM 接口切换 Windows 自带的 *Do not disturb*（Priority only 模式），不改优先级名单。
-- `NotifWindow` 继承 `FlyoutWindow`，可独立打开（铃铛）或叠在 WinKlok 面板上方（`notifMode`）。
+- `NotifWindow` 继承 `FlyoutWindow`，可独立打开（铃铛）或叠在 TrayNest 面板上方（`notifMode`）。
 
 ### 6. 卸载
 

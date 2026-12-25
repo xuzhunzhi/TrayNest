@@ -806,7 +806,7 @@ namespace
                     break;
                 req.append(buf, (size_t)n);
             }
-            const std::string html = "<html><body style=\"font-family:Segoe UI,sans-serif;text-align:center;margin-top:15vh\"><h2>WinKlok</h2><p>You can close this tab and return to WinKlok.</p></body></html>";
+            const std::string html = "<html><body style=\"font-family:Segoe UI,sans-serif;text-align:center;margin-top:15vh\"><h2>TrayNest</h2><p>You can close this tab and return to TrayNest.</p></body></html>";
             const size_t sp1 = req.find(' '), sp2 = req.find(' ', sp1 + 1);
             if (req.compare(0, 4, "GET ") == 0 && sp2 != std::string::npos)
             {

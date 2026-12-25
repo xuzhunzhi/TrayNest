@@ -796,7 +796,7 @@ namespace cal
         { FoldLine(o, s); };
         L("BEGIN:VCALENDAR");
         L("VERSION:2.0");
-        L("PRODID:-//Shifting Whistler//WinKlok//EN");
+        L("PRODID:-//Shifting Whistler//TrayNest//EN");
         L("CALSCALE:GREGORIAN");
         if (!calName.empty())
             L("X-WR-CALNAME:" + EscText(ToUtf8(calName)));
@@ -814,7 +814,7 @@ namespace cal
             L("DTSTAMP:" + IcsDateTime(nowMs, true));
             const bool zoned = !e.allDay && !e.rrule.empty() && LooksIana(e.tz);
             // A repeating (or changed-occurrence) event in the PC's own zone is written as floating local time: an external calendar
-            // then keeps it at the same wall-clock time across daylight-saving changes, as WinKlok does, instead of at a fixed UTC hour.
+            // then keeps it at the same wall-clock time across daylight-saving changes, as TrayNest does, instead of at a fixed UTC hour.
             const bool floating = !e.allDay && e.tz == L"*" && (!e.rrule.empty() || !e.rid.empty());
             const auto Tm = [&](long long x)
             { return floating ? IcsDateTime(UtcToWall(L"*", x), false) : IcsDateTime(x, true); };
@@ -1973,7 +1973,7 @@ namespace cal
     }
 
     // ---- store: calendars + events of one mode, persistence, local rules, import merge -----------------------------
-    static const wchar_t *const kDefaultName = L"WinKlok (default)";
+    static const wchar_t *const kDefaultName = L"TrayNest (default)";
     // Google's eleven event colours (colorId 1..11) in the order of kPalette[0..10] -> colorId
     const int kGoogleColorId[11] = {11, 4, 6, 5, 2, 10, 7, 9, 1, 3, 8};
 
@@ -1997,7 +1997,7 @@ namespace cal
         if (!l || l->imported)
             st.lastCal = kDefaultId;
     }
-    // Where a new event goes: the last-used regular calendar, else WinKlok (default). Never an imported one.
+    // Where a new event goes: the last-used regular calendar, else TrayNest (default). Never an imported one.
     std::wstring DefaultDestination(const Store &st)
     {
         const Calendar *c = st.FindCal(st.lastCal);
@@ -2708,7 +2708,7 @@ namespace cal
         if (protect)
         {
             auto f = (F1)GetProcAddress(lib, "CryptProtectData");
-            ok = f && f(&in, L"WinKlok", &entropy, nullptr, nullptr, 1 /*UI forbidden*/, &out);
+            ok = f && f(&in, L"TrayNest", &entropy, nullptr, nullptr, 1 /*UI forbidden*/, &out);
         }
         else
         {
@@ -2814,9 +2814,9 @@ namespace cal
         }
         const std::wstring objName = std::wstring(path, uc.dwUrlPathLength) + std::wstring(extra, uc.dwExtraInfoLength);
         // 4 = WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY: follows the system's automatic proxy settings (WPAD / PAC script)
-        HINTERNET ses = Reg(WinHttpOpen(L"WinKlok/" WK_VERSION, 4, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0));
+        HINTERNET ses = Reg(WinHttpOpen(L"TrayNest/" WK_VERSION, 4, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0));
         if (!ses) // an older system: the proxy configured for WinHTTP
-            ses = Reg(WinHttpOpen(L"WinKlok/" WK_VERSION, WINHTTP_ACCESS_TYPE_DEFAULT_PROXY, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0));
+            ses = Reg(WinHttpOpen(L"TrayNest/" WK_VERSION, WINHTTP_ACCESS_TYPE_DEFAULT_PROXY, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0));
         if (!ses)
         {
             r.err = "network unavailable";
