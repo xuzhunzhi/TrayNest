@@ -1,4 +1,11 @@
-# WinKlok
+# WinKlok Multilingual
+
+> **Unofficial fork / 非官方分支**
+> Based on [WinKlok](https://github.com/shifting-whistler/WinKlok) by Shifting Whistler.
+> This fork adds UI localization (English, 简体中文, 繁體中文) and external `.wklang` language packs,
+> multi-source calendars (Local / Google / CalDAV / Outlook) and local Markdown notes.
+> Do not enable it together with the official WinKlok mod; both replace the same taskbar clock.
+> 请勿与官方 WinKlok 同时启用；两者都会接管任务栏时钟。
 
 **A multifunctional notification center replacement mod for Windows 11.**
 
@@ -20,15 +27,15 @@ live stopwatch and timer previews right next to the taskbar clock.
     </tr>
     <tr style="border-bottom: 1px solid #ddd;">
       <td style="padding: 10px 20px; font-weight: bold;">Source code</td>
-      <td style="padding: 10px 20px;"><a href="https://github.com/shifting-whistler/WinKlok/blob/main/WinKlok.wh.cpp" target="_blank">Read <code>WinKlok.wh.cpp</code></a></td>
+      <td style="padding: 10px 20px;"><a href="https://github.com/xuzhunzhi/WinKlok/blob/main/WinKlok.wh.cpp" target="_blank">Read <code>WinKlok.wh.cpp</code></a></td>
     </tr>
     <tr style="border-bottom: 1px solid #ddd;">
       <td style="padding: 10px 20px; font-weight: bold;">GitHub repository</td>
-      <td style="padding: 10px 20px;"><a href="https://github.com/shifting-whistler/WinKlok" target="_blank">shifting-whistler/WinKlok</a></td>
+      <td style="padding: 10px 20px;"><a href="https://github.com/xuzhunzhi/WinKlok" target="_blank">xuzhunzhi/WinKlok</a></td>
     </tr>
     <tr style="border-bottom: 1px solid #ddd;">
       <td style="padding: 10px 20px; font-weight: bold;">Issues and suggestions</td>
-      <td style="padding: 10px 20px;"><a href="https://github.com/shifting-whistler/WinKlok/issues" target="_blank">Report a bug or suggest an improvement</a></td>
+      <td style="padding: 10px 20px;"><a href="https://github.com/xuzhunzhi/WinKlok/issues" target="_blank">Report a bug or suggest an improvement</a></td>
     </tr>
     <tr>
       <td style="padding: 10px 20px; font-weight: bold;">License</td>
@@ -80,7 +87,10 @@ Ever felt tired of moving those bulky floating panels just for a stopwatch or ti
 * Today and the selected date are marked with your accent colour.
 * **Events**: a thin ring of coloured segments around every date that has events, a hover card (up to five events, then "+N more"), and a double-click editor with all-day, start/end, title, description, location, colour and **Repeat** (in Local mode: none, daily, weekly, monthly or yearly, kept at the same wall-clock time across daylight saving). When you edit a repeating event, choose **This event** (only that occurrence, which can get a repetition of its own) or **All events** (the whole series; set Repeat to None to stop repeating) at the top of the editor. Each local calendar (Settings > Calendar settings) can make new events repeat yearly by default, handy for birthdays and anniversaries.
 * **Local mode**: any number of local calendars (with a protected *WinKlok (default)* calendar), import of Google Takeout ZIPs, `.ics` files and iCalendar links (duplicate-safe, edits are kept), and `.ics` export.
-* **Google Calendar Sync mode** (Settings > Calendar settings): two-way sync with your own Google Cloud OAuth Desktop client. Local and Google data are kept completely separate. Calendars you own can be deleted (the primary one can be emptied) from the same page; this needs the full `calendar` scope, see the Help section there.
+* **Google Calendar** (Settings > Calendar settings): two-way sync with your own Google Cloud OAuth Desktop client. Calendars you own can be deleted (the primary one can be emptied) from the same page; this needs the full `calendar` scope, see the Help section there.
+* **CalDAV**: iCloud (with an app-specific password), Nextcloud/ownCloud, Fastmail, mailbox.org, Posteo, Yandex, Zoho, Synology, Radicale, Baïkal, SOGo, Zimbra and other CalDAV servers. Enter the server URL, username and password; calendars and events sync both ways. Any number of CalDAV accounts can be added (different servers and usernames), each managed with its own Disconnect and Sync entries.
+* **Outlook Calendar** (Microsoft Graph): two-way sync with your own Microsoft Entra public-client app.
+* **All sources and accounts together**: Local, Google, CalDAV and Outlook calendars and every connected account are shown in the same month grid, day list and hover card. Calendar rows, hover cards and events show the platform and account they belong to. In Settings > Calendar settings, use the *Calendar sources* chips to show or hide each source; each cloud provider supports multiple accounts, and connecting a cloud account turns its source on automatically.
 * A **+** button on the date row adds an event for the selected day, a target button next to the month arrows jumps to today, and an optional clock with seconds can be shown at the top (Settings > General).
 * Week numbers sit in a narrow column on the left and can be switched off in Calendar settings. The first day of the week and the first week of the year follow your Windows regional settings (no hard-coded ISO or Sunday rules).
 
@@ -110,7 +120,8 @@ Ever felt tired of moving those bulky floating panels just for a stopwatch or ti
 * Notifications are read locally from the Windows notification database (read-only copy, nothing leaves your PC). If Windows ever blocks that, the panel says so and offers the native one.
 
 ### Notes
-* Any number of notes, saved automatically, with a rich preview of Markdown and LaTeX maths.
+* Any number of notes, saved automatically as plain **Markdown files** in a local folder (default `Documents\WinKlok Notes`; change it in Settings > General), so Obsidian, VS Code, Typora or any local editor can read and edit them directly. Existing notes from older versions are exported to `.md` once; outside edits are picked up automatically, and a save that races with an external edit keeps both versions as a `(conflict ...)` copy.
+* A rich preview of Markdown and LaTeX maths.
 * **Paste from ChatGPT, Gemini, Google and the web and keep the structure**: headings, lists,
   tables, block quotes, code blocks, links and equations are converted to Markdown as you paste.
 * Links in the preview are clickable (only the link itself), plain URLs are detected automatically.
@@ -118,8 +129,7 @@ Ever felt tired of moving those bulky floating panels just for a stopwatch or ti
 
 ### Settings
 * Settings is split into **General**, **Notification** and **Calendar** pages.
-* **Languages**: English, 简体中文 and 繁體中文 are built in. Choose one in **Settings > General > Language**, or keep **Follow Windows**.
-* General: taskbar previews, which tabs are shown (drag them to reorder), preview layout, 12/24-hour time (applied everywhere), clock with seconds, panel material (acrylic or simple), default timer / alarm sounds and the **panel horizontal position**.
+* General: taskbar previews, **Language** (Follow Windows / English / 简体中文 / 繁體中文 / external packs), which tabs are shown (drag them to reorder), preview layout, 12/24-hour time (applied everywhere), clock with seconds, panel material (acrylic or simple), default timer / alarm sounds, the **panel horizontal position**, the **notes folder** (Markdown files) and backup / restore.
 * The panel opens in the corner next to the clock (below the taskbar when the taskbar is at the top). The position slider moves it along the screen in single-pixel steps, up to the left edge (useful on ultrawide screens); the notification stack then rises from the taskbar instead of sliding in from the edge.
 * **Backup and restore** of your notes, tasks, alarms, timer presets and local calendars in one file (Settings > General). Google data and sign-in details are never included.
 * **Sync time now** (Windows asks for administrator permission whenever it is needed).
@@ -143,19 +153,6 @@ tone for both timers and alarms.
 * Right-click a timer preset to reveal its remove button.
 * WinKlok always hides the Windows notification bell while it runs. Its own notification icon is optional: turn it off in Settings and, with *Above WinKlok*, the clock still opens the notifications together with the panel.
 
-## Languages
-
-The whole interface, taskbar previews, date patterns and alert windows follow the language
-selected in **Settings > General > Language**. English, Simplified Chinese (`zh-CN`) and
-Traditional Chinese (`zh-TW`) are built in; **Follow Windows** uses the Windows display language.
-
-Adding a language does not require code changes: drop a UTF-8 `.wklang` file into
-`%LOCALAPPDATA%\WinKlok\translations\` (format and a full guide are in
-[`translations/README.md`](translations/README.md)). Missing rows fall back to English, so a
-translation can be filled in gradually. To ship a language inside the mod, copy one of the
-`kLangZhCN` / `kLangZhTW` tables, translate the right-hand column and add one line to
-`i18n::Init()`.
-
 ## Compatibility
 * Windows 11 with the XAML taskbar, 64-bit only.
 * Do not combine with other mods that rebuild the taskbar clock area (for example *Taskbar Clock
@@ -165,23 +162,48 @@ translation can be filled in gradually. To ship a language inside the mod, copy 
 * To turn WinKlok off, disable the mod in Windhawk: the taskbar clock goes back to Windows immediately.
 * If something misbehaves, enable logging for this mod in Windhawk and check the log.
 
+## Languages
+
+English, 简体中文 and 繁體中文 are built in. Choose one in **Settings > General > Language**,
+or keep **Follow Windows**.
+
+To add another language without rebuilding, put a UTF-8 `.wklang` file in the `translations`
+subfolder of the mod's per-user Windhawk storage directory
+(`<Windhawk data>\ModsWritable\mod-storage\<mod id>\<your SID>\translations\`), then restart
+Explorer or reload the mod. The file starts with `code=xx-XX` and `name=...`, followed by one
+`English text<TAB>translation` pair per line. Missing rows fall back to English. printf
+placeholders (`%s`, `%d`, ...) must match the English key, and a literal percent sign is
+written `%%`; rows with different placeholders are ignored.
+
+内置英文、简体中文和繁体中文。可在 **设置 > 常规设置 > 语言** 中切换，或保留“跟随系统”。
+如需添加其他语言，将 UTF-8 `.wklang` 文件放入 mod 每用户 Windhawk 存储目录下的 `translations`
+子目录，然后重启 Explorer 或重新加载 mod；缺失条目会自动回退英文。译文中的 printf 占位符
+（`%s`、`%d` 等）必须与英文 key 一致，字面百分号写 `%%`；占位符不一致的条目会被忽略。
+See [`translations/README.md`](translations/README.md) for details. / 详见 [`translations/README.md`](translations/README.md)。
+
 ## For developers
-* Single-file C++ mod, organised in blocks: engine and persistence, taskbar integration (XAML
-  injection and hooks), native UI primitives, sound synthesis, rich-text and LaTeX engine, panel
-  pages and alert windows.
+* Full project documentation, organized by topic, starts at [`docs/README.md`](docs/README.md): architecture, feature modules (including calendar providers and multi-account sync), build instructions, current state and roadmap.
+* Modular C++ sources live under `src/`, one module per concern: engine and persistence
+  (`engine.*`), translations (`i18n.*`), taskbar XAML integration (`taskbar.*`), native UI primitives (`ui_core.*`,
+  `ui_window.h`), sound synthesis (`sound.*`), rich-text and LaTeX engine (`rich_text.*`),
+  calendar (`calendar_core.*` plus `calendar_google.cpp`, `calendar_caldav.cpp`,
+  `calendar_outlook.cpp` providers), panel pages (`panel_window.h`, `panel.cpp`,
+  `flyout_window.h`), notifications (`notifications_db.*`, `notif_window.h`, `notifications.cpp`),
+  alerts (`alerts.*`), time sync (`time_sync.*`) and Windhawk entry points (`entry.cpp`).
+* `WinKlok.wh.cpp` is the generated single-file mod required by Windhawk. Edit `src/`, then run
+  `python tools/amalgamate.py` to rebuild it; `python tools/amalgamate.py --check` verifies it is
+  up to date. The same sources also compile as separate translation units.
 * Rendering is plain Win32 + Direct2D/DirectWrite. There is no browser engine and no external asset.
 * Alarm sounds are synthesised at runtime into in-memory WAV buffers, so nothing needs to be shipped.
 * The pasted-HTML to Markdown converter lives next to the Notes editor and understands the clipboard
   *HTML Format* produced by modern browsers and chat apps.
-* UI text is looked up through `i18n::Tr()` in the text primitives, so a new string only needs one row
-  in each language table. External `.wklang` packs add languages without rebuilding.
 * Contributions, bug reports and ideas are welcome on GitHub.
 
 ## Contributing and support
 
-Bug reports, compatibility notes, ideas, and pull requests are welcome in the [GitHub Issues](https://github.com/shifting-whistler/WinKlok/issues) and [repository](https://github.com/shifting-whistler/WinKlok).
+Bug reports, compatibility notes, ideas, and pull requests are welcome in the [GitHub Issues](https://github.com/xuzhunzhi/WinKlok/issues) and [repository](https://github.com/xuzhunzhi/WinKlok).
 
-Made by **Shifting Whistler**.
+Made by **Shifting Whistler**. This unofficial multilingual fork is maintained by **XuZhunzhi**.
 
 ---
 
