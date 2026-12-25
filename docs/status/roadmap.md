@@ -1,6 +1,8 @@
 # 下一步与路线图
 
 > 说明：本文件是日历多来源/多账号拆分完成后的 v1 路线图。TrayNest 已确定转向 v2 目标（标准协议同步内核 + 笔记/任务同步 + Windows 通知中心 Toast 桥），其总纲与里程碑见 [../design/architecture-v2.md](../design/architecture-v2.md) 和 [../design/milestones.md](../design/milestones.md)；两处冲突时以设计文档为准。本文件中的真实环境联调、测试基线与日历健壮性条目仍然有效。
+>
+> 现状快照见 [current-state.md](current-state.md)：显示名已改为 TrayNest（内部 ID/路径暂未改），i18n 与 Markdown 笔记已合入并提交到 `xuzhunzhi/TrayNest` 的 `i18n-zh` 分支；**Windhawk 上架暂缓**（未提交 PR）。
 
 ## P0：真实环境联调与测试基线
 
@@ -39,10 +41,14 @@
 - 公共节假日/只读日历：可直接复用本地 URL 导入；如需自动更新，加定时拉取即可。
 - Proton/Tuta：没有公开 CalDAV/双向 API，暂不投入（只可做只读 ICS 订阅，且 Proton 需用户自行创建共享链接）。
 
+## 暂缓：Windhawk 正式发行
+
+- 当前不发 PR、不上架 Windhawk。若恢复发行，需要：决定永久 `@id`（推荐 `traynest`）并做旧存储/设置迁移评估；准备面向用户的 README（功能、用法、限制、网络访问主机披露，去掉开发历史/实现细节）；准备截图/GIF；在 Windhawk 稳定版上验证进程启动加载、启用/禁用/卸载与默认设置；向 `ramensoftware/windhawk-mods` 提交单文件 `mods/<id>.wh.cpp` PR（需用户确认后操作，并先看 Overlap with existing mods 政策）。
+
 ## P3：工程/UI 重构
 
 - 拆小 `PanelWindow`：类声明保留在 `panel_window.h`，各页面/设置页的 `Paint*`/`Click` 逻辑按页迁到 `panel_*.cpp`（`Calendar`、`Timer`、`Alarm`、`Notes`、`Settings`、`Tasks` 等），`PanelWindow` 负责状态与共享辅助。
 - 拆小 `calendar_core.cpp`：纯逻辑（ICS/重复/JSON/ZIP/Store 序列化）与 Windows 层/API 分文件。
 - 日历 provider 从显式 switch 分发逐步抽象为 provider 表/接口（便于新增 provider 与统一账号/ops/认证 UI）；同时保留单文件合并能力。
 - UI 细节：悬停卡片也展示账号（空间允许时）；设置页长列表分组折叠；云账号卡片显示上次同步时间/错误。
-- 版本号在功能稳定后统一更新（当前元数据仍为 1.3.0）。
+- 版本号：fork/i18n 集成后已为 `1.4.0`；后续按功能稳定情况递增（正式上架 Windhawk 前需确定 `@id` 与发布版本）。

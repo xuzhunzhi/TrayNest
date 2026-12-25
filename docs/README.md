@@ -32,7 +32,7 @@
 
 | 文档 | 内容 |
 | --- | --- |
-| [status/current-state.md](status/current-state.md) | 已完成的工作、验证范围、已知限制 |
+| [status/current-state.md](status/current-state.md) | 当前项目身份/仓库与 Windhawk 状态、已完成功能（i18n、Markdown 笔记、多来源日历等）、验证范围、已知限制与待办 |
 | [status/roadmap.md](status/roadmap.md) | 建议的下一步与备选方向（v1 路线图） |
 
 ## 5. 设计文档（v2 目标架构，待实施）
